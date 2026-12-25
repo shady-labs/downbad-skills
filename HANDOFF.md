@@ -1,5 +1,17 @@
 # down bad skills handoff
 
+## Sprint handoff
+
+The pinned CLI found all seven skills. The catalog check and seven individual skill validations passed. No skill content changed. Check the current PR and master runs for final results.
+
+[Sprint epics](https://github.com/orgs/shady-labs/projects/1/views/1) · [All issues](https://github.com/orgs/shady-labs/projects/1/views/2) · [Delivery procedure](AGENTS.md#sprint-delivery)
+
+The roadmap groups existing issues under cross-repository epics. The two performance epics belong to Sprint 5.5. Start with [Sprint 4.4](https://github.com/orgs/shady-labs/projects/1/views/3) for hardening and [Sprint 4.5](https://github.com/orgs/shady-labs/projects/1/views/4) for onboarding. The independent release decision in shady-labs/downbad-infra#25 gates browser authorization. Check live blockers before starting.
+
+At each handoff record the sprint, epics, active PRs and owners, verified revisions, checks run or skipped, remaining dependencies and the next safe release step. This change only documents coordination. No sprint features or releases are included.
+
+Validate every SKILL.md and the seven-skill catalog against the published API and CLI. Exercise changed examples with synthetic data. Verify remote discovery after merge. Publish guidance for new features only once the corresponding product behavior is available.
+
 ## GitHub Actions
 
 [GitHub Actions](.github/workflows/ci.yml) runs on pull requests to master, pushes to master and manual runs. All seven skills passed the local skill-creator validator and discovery checks. The Go CLI validated the monitoring YAML offline. Confirm GitHub discovery after merge. Check the current PR and master runs on GitHub. Branch protection remains unchanged.
