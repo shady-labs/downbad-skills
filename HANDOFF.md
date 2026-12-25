@@ -1,5 +1,9 @@
 # down bad skills handoff
 
+## Browser enrollment · v1.2.1
+
+Publish after [interface #69](https://github.com/shady-labs/downbad-interface/pull/69) serves the six verified v1.2.1 downloads. The seven skills passed catalog validation and the disposable CLI onboarding exercise passed. The user handles browser approval. On failure read the terminal message locally and check existing installations before retrying. The disposable project onboarding exercise covers creation, no-op reconciliation and revocation. Revert the instructions if reverting the agent pins.
+
 ## Assistant approvals
 
 The consent rule travels with each standalone skill. Keep access checks and browser decisions independent. Run the access transcripts and catalog validator before publishing. Refresh installed skills to pick up these instructions. Revert the skill update for rollback. Verify native choices and chat fallback separately in the target client. Automated tests check the instructions, not the rendering in third-party clients.

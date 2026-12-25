@@ -1,5 +1,9 @@
 # down bad skills
 
+## Browser enrollment · v1.2.1
+
+Native enrollment requests the default browser. Leave the private terminal visible for the verification code and progress. Use the displayed link on headless hosts.
+
 ## Assistant approvals
 
 All seven skills prefer native approval choices. Chat is the fallback only when interactive choices are unavailable. Declining stops the action.
