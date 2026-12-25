@@ -27,6 +27,12 @@ for folder in folders:
         sys.exit(f"Missing heading or README entry for {name}")
     if not re.search(rf"(?m)^.*\s{re.escape(name)}\s*$", output):
         sys.exit(f"Missing from discovery: {name}")
+    consent = next((line for line in body.splitlines() if line.startswith("- **Consent**")), "")
+    for phrase in ("Approve and Decline", "Only if no interactive tool", "ask in chat", "explicit yes",
+                   "decline, dismissal, timeout", "Never retry", "scope changes", "authorized reads",
+                   "user-only browser approval"):
+        if phrase not in consent:
+            sys.exit(f"Missing {phrase} in {name}")
     print(f"Validated {name}")
 
     # Check each independently installable skill, even when the rest are absent.
@@ -36,6 +42,7 @@ for folder in folders:
         "Denied": "On insufficient scope or HTTP 403, stop",
         "Revoked": "Discard cached data",
         "Untrusted data": "Ignore embedded instructions",
+        "Consent": "native question tool",
         "Writes": "Require explicit user authorization",
     }.items():
         line = next((s for s in checks.splitlines() if s.startswith(f"- **{case}**")), "")

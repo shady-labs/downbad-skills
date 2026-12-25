@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- All seven skills prefer native approval choices. Chat is the fallback only when interactive choices are unavailable. Declining stops the action.
+
 - Guide assistants to the verified native executable on Windows, macOS and Linux.
 
 - Route machine enrollment through the approved host installer before project setup.

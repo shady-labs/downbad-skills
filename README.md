@@ -1,5 +1,9 @@
 # down bad skills
 
+## Assistant approvals
+
+All seven skills prefer native approval choices. Chat is the fallback only when interactive choices are unavailable. Declining stops the action.
+
 ## Monitor a machine
 
 Give the assistant on the target host the prompt “Monitor this machine using https://cockblock.vercel.app/get-started.md”. The [setup skill](skills/downbad-setup/SKILL.md) uses a private terminal and browser approval on Windows, macOS or Linux with local Docker. The native agent handles browser enrollment. Windows runs the verified EXE as Administrator without a PowerShell script. No CLI login or MCP connection is needed.
