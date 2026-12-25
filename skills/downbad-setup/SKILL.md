@@ -1,6 +1,6 @@
 ---
 name: downbad-setup
-description: Connect an existing project to down bad for the first time, choose public checks, and verify monitoring in the intended workspace.
+description: Enroll a Windows, macOS or Linux machine in down bad or connect a project and verify its public checks.
 ---
 
 # Set up down bad
@@ -14,6 +14,10 @@ description: Connect an existing project to down bad for the first time, choose 
 - **Writes** — Hosted MCP is read-only. Require explicit user authorization for the exact workspace, action and visibility before any change. Without approval, show a redacted plan and stop. Recheck access before acting.
 
 ## Workflow
+
+For a machine, use the [host workflow](https://cockblock.vercel.app/get-started.md) on the target computer. Skip CLI login, MCP and project discovery. Verify the matching helper digest before launch. Confirm installation permission and use a private user-visible terminal. Only the user opens the browser link, selects the workspace, enters the terminal code and approves. The installer checks local health and the first report without reading workspace data. On timeout, denial or an existing agent, stop and report the last confirmed step. Never collect the code or repeat an install automatically.
+
+For a project, continue below.
 
 1. **Connect privately.** Use [Developers](https://cockblock.vercel.app/app#developers) for the verified installer or build the reviewed CLI from source. Run `downbad version`, `downbad health`, then `downbad login` in the user's own terminal. Have them enter the short-lived code only on the trusted browser page and check client, workspace, scopes and expiry. For read-only MCP use `downbad login --mcp` and configure the client to run `downbad mcp`. Never collect a code or token. Stop on denial. Check `downbad status --json` before using workspace data.
 2. **Discover without probing.** Inspect reviewed route declarations and public deployment metadata. Never execute repository scripts, read .env files or copy credentials, private destinations or query strings. Identify stable production origins with cheap unauthenticated GET routes. Exclude preview branches, redirects, dynamic paths and mutations. Flag private services by approved alias only for separate host enrollment. If ownership, public visibility or response cost is uncertain, ask before adding a target.
