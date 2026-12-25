@@ -1,5 +1,9 @@
 # down bad skills handoff
 
+## Assistant approvals
+
+The consent rule travels with each standalone skill. Keep access checks and browser decisions independent. Run the access transcripts and catalog validator before publishing. Refresh installed skills to pick up these instructions. Revert the skill update for rollback. Verify native choices and chat fallback separately in the target client. Automated tests check the instructions, not the rendering in third-party clients.
+
 ## Machine setup
 
 Agent v1.2.0 and interface aeed07a are live. Both public origins returned the verified six download pins, machine prompt and healthy application. Verify the command uses enroll and the Windows path requires no policy changes. Keep the [host guide](https://cockblock.vercel.app/get-started.md) authoritative for platform detection and checksums. Confirm discovery lists seven skills and that downbad-setup routes machines before project login. A disposable browser and API rehearsal covered all three platforms with synthetic reports. No customer installs or keys were used. Revert this guidance before reverting the native guide.
