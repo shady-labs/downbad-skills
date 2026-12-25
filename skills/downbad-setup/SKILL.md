@@ -1,6 +1,6 @@
 ---
 name: downbad-setup
-description: Monitor a computer or VPS, connect a project, or set up AI access to down bad. Choose the workflow by the user’s goal and verify the result.
+description: Monitor a website, computer or VPS, publish a status page, connect a project, or set up AI access to down bad. Choose the workflow by the user’s goal and verify the result.
 ---
 
 # Set up down bad
@@ -16,25 +16,45 @@ description: Monitor a computer or VPS, connect a project, or set up AI access t
 
 ## Workflow
 
-Choose one workflow. If the request is ambiguous, ask whether the user wants to **monitor a machine**, **ask about an existing workspace**, or **monitor a project**. Do not bundle these permissions.
+Choose the requested goal. If unclear, ask which outcome the user wants. Dashboard-only flows need the user's signed-in workspace and permission for that action. Do not add a CLI key, MCP grant or machine install implicitly.
+
+### Monitor a website
+
+Guide the user to [Monitors → New monitor](https://cockblock.vercel.app/app#monitors). Confirm the public URL and review the private check settings. For automation, creation needs monitors:write and result verification needs monitors:read. Expect a new timestamped result. If still pending past the first interval, inspect the check schedule and target instead of creating another monitor.
+
+### Publish standalone status
+
+Use [Status pages → Add component](https://cockblock.vercel.app/app#status) and select a manual component. This needs no monitoring agent or active monitor. For API use, inspect with status:read and change with status:write. Preview the audience and obtain explicit publication consent. Verify the intended component on the signed-out page. If missing, check publication settings and component source before retrying.
 
 ### Monitor this computer or VPS
 
-1. Run on the intended host. Follow the [current host guide](https://cockblock.vercel.app/get-started.md). Skip project discovery, CLI login and MCP. Before downloading, offer Approve installation and Decline. Explain what is collected and that the installer opens the browser.
+1. Use [Infrastructure → Add server](https://cockblock.vercel.app/app#infrastructure) for either Set up with AI or Install manually. Run on the intended host. Follow the [current host guide](https://cockblock.vercel.app/get-started.md). Skip project discovery, CLI login and MCP. Before downloading, offer Approve installation and Decline. Explain what is collected and that the installer opens the browser.
 2. Verify the OS, CPU and published SHA-256 before launching the executable with the single argument `enroll`. Respect OS policy. Windows needs Administrator permission, macOS a signed-in user and Linux local Docker and curl. Never change PowerShell policy.
 3. Only the user reviews the machine and workspace and selects **Connect machine** at `/connect`. On the same desktop the browser can verify the local installer automatically. Leave browser and OS prompts to the user. For SSH, a headless host or blocked local access, use the private terminal link and fallback code. Never read the code, capture the terminal, approve for the user or request secrets in chat.
 4. Wait for the first report before saying monitoring is active. If the process stops or times out, check for an existing installation before any retry. Never repeat an installation automatically. Link to [Infrastructure](https://cockblock.vercel.app/app#infrastructure). Monitoring continues in the background. Stop here unless the user separately requests AI access.
 
+### Interrupted setup
+
+Confirm the same workspace, machine ID and local service state using already authorized evidence. Ask for the status only if needed. Never collect the code or approval link. Stop on denial, changed workspace or unknown state.
+
+- Pending approval — let the user finish in the browser. For headless use, enter the private terminal code only in the trusted browser.
+- Unclaimed — wait until the dashboard explicitly offers recovery. Confirm identity, expiry, no installed reporter and the user's approval before recovery. Start fresh only after recovery succeeds. An expired request alone does not prove a server is unclaimed.
+- Claimed without a sample — inspect the existing service and outbound connectivity. Never remove or replace the reporter by hostname.
+- Active — confirm a running service and a fresh report, then stop. No MCP grant is required.
+- Failed — inspect the last confirmed stage and local state. On Windows check DownBadAgent and the newest sanitized setup summary when available. On macOS check the signed-in user's service. On Linux check the existing local Docker container. Do not share configuration or logs.
+
+Example request — “Monitor this PC only.” Confirm the service and first report in Infrastructure. If the user declines optional assistant access, leave monitoring running and stop.
+
 ### Ask an assistant about infrastructure
 
-The monitoring agent sends measurements. It grants no assistant access. Check for an authorized read connection to the intended workspace first. If missing, offer [AI & Integrations → MCP](https://cockblock.vercel.app/app#developers?mcp). Let the user choose a client and authorize it separately. Use the minimum read scopes. A skill provides instructions only. Never infer authorization from the browser being signed in or silently switch to browser automation. Verify the workspace with an allowed read. If denied, stop.
+The monitoring agent sends measurements. It grants no assistant access. Check for an authorized read connection to the intended workspace first. If missing, offer [Integrations → Assistants](https://cockblock.vercel.app/app#developers?mcp). Let the user choose a client and authorize it separately. Use the minimum read scopes. A skill provides instructions only. Never infer authorization from the browser being signed in or silently switch to browser automation. Verify the workspace with an allowed read, for example list_servers with servers:read. If unavailable, inspect the connection and its scopes in Integrations → Connections. If denied, stop.
 
 ### Monitor a project
 
-1. **Connect privately.** Use [AI & Integrations](https://cockblock.vercel.app/app#developers) for the verified installer or build the reviewed CLI from source. Run `downbad version`, `downbad health`, then `downbad login` in the user's own terminal. Have them enter the short-lived code only on the trusted browser page and check client, workspace, scopes and expiry. For read-only MCP use `downbad login --mcp` and configure the client to run `downbad mcp`. Never collect a code or token. Stop on denial. Check `downbad status --json` before using workspace data.
+1. **Connect privately.** Use [Integrations → API & CLI](https://cockblock.vercel.app/app#developers?cli) for the verified installer or build the reviewed CLI from source. Run `downbad version`, `downbad health`, then `downbad login` in the user's own terminal. Have them enter the short-lived code only on the trusted browser page and check client, workspace, scopes and expiry. For read-only MCP use `downbad login --mcp` and configure the client to run `downbad mcp`. Never collect a code or token. Stop on denial. Check `downbad status --json` before using workspace data.
 2. **Discover without probing.** Inspect reviewed route declarations and public deployment metadata. Never execute repository scripts, read .env files or copy credentials, private destinations or query strings. Identify stable production origins with cheap unauthenticated GET routes. Exclude preview branches, redirects, dynamic paths and mutations. Flag private services by approved alias only for separate host enrollment. If ownership, public visibility or response cost is uncertain, ask before adding a target.
 3. **Match existing checks.** Compare `downbad monitors list --json` and any reviewed downbad.yaml by protocol, normalized hostname, effective port and exact path. Preserve path case and trailing slash, treating a missing root path as /. Skip equivalent targets even with different labels. Flag paused, ambiguous and name-conflicting entries for review. Never infer that a matching name permits replacement.
 4. **Show a plan.** For every candidate summarize evidence, confidence, reason to include or skip and visibility. Use `downbad init` only if no file exists. Replace the sample with approved public targets, pin `workspace`, set `published: false` and start at 120s. Keep unrelated resources intact. Run `downbad validate` then `downbad plan --json`. With read-only access stop here and return a redacted proposal. Do not publish or add notifications implicitly.
 5. **Apply only after review.** Get explicit approval for the exact change list. For monitor creation the user can run `downbad login --write` privately. Recheck the workspace and plan. Stop on any drift, unexpected operations or changed visibility. Only then run `downbad apply --yes`. For partial errors inspect current state before retrying. No CLI write grant is required for a read-only plan.
 6. **Verify and repeat.** Check `downbad monitors list --json` and `downbad monitors history ID --range 1h` for a sample newer than setup. Distinguish pending from healthy or failing. Repeat discovery and the plan, expecting zero new operations. Report unresolved coverage without raw responses.
-7. **End the rehearsal.** With the user's agreement revoke each test connection in AI & Integrations. Expect a fresh status read and dry run to fail. Stop on the first denial, never attempt a live write as a test. Use a disposable fixture for negative write checks. Local logout alone does not revoke server access.
+7. **End the rehearsal.** With the user's agreement revoke each test connection in Integrations → Connections. Expect a fresh status read and dry run to fail. Stop on the first denial, never attempt a live write as a test. Use a disposable fixture for negative write checks. Local logout alone does not revoke server access.
