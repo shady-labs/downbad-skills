@@ -15,7 +15,7 @@ description: Enroll a Windows, macOS or Linux machine in down bad or connect a p
 
 ## Workflow
 
-For a machine, use the [host workflow](https://cockblock.vercel.app/get-started.md) on the target computer. Skip CLI login, MCP and project discovery. Verify the matching helper digest before launch. Confirm installation permission and use a private user-visible terminal. Only the user opens the browser link, selects the workspace, enters the terminal code and approves. The installer checks local health and the first report without reading workspace data. On timeout, denial or an existing agent, stop and report the last confirmed step. Never collect the code or repeat an install automatically.
+For a machine, use the [host workflow](https://cockblock.vercel.app/get-started.md) on the target computer. Skip CLI login, MCP and project discovery. Confirm installation permission. Select the native agent for the host OS and CPU and verify its SHA-256 against the guide. Launch the verified executable with the single argument `enroll` in a private user-visible terminal. Windows uses the Administrator EXE directly, macOS uses a signed-in desktop and Linux requires local Docker and curl. Never request a PowerShell script, an execution policy change or a security exception. Stop if the device blocks the executable. Only the user opens the browser link, selects the workspace, enters the terminal code and approves. The installer checks local health and the first report without reading workspace data. On timeout, denial or an existing agent, stop and report the last confirmed step. Never collect the code or repeat an install automatically.
 
 For a project, continue below.
 

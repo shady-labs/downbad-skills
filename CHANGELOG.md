@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Guide assistants to the verified native executable on Windows, macOS and Linux.
+
 - Route machine enrollment through the approved host installer before project setup.
 
 - Add browser consent, read-only discovery, duplicate matching and a repeatable setup and revocation exercise.
