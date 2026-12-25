@@ -1,5 +1,11 @@
 # down bad skills handoff
 
+## Sprint 4.6 · Onboarding and product clarity
+
+Ship after /connect, the signed v1.3.0 agent and the matching public guide. The setup skill distinguishes machine monitoring, workspace questions and project changes. Never use existing browser cookies as implicit permission. On fallback the operator enters the code privately. Refresh installed skills after release. Roll back this guidance before reverting web pins.
+
+Run tests/onboarding.py with the API repo’s CLI and validate all seven catalog entries. The CLI fixture checks repeat plans and revocation. Native installs are exercised separately in agent CI.
+
 ## Browser enrollment · v1.2.1
 
 Publish after [interface #69](https://github.com/shady-labs/downbad-interface/pull/69) serves the six verified v1.2.1 downloads. The seven skills passed catalog validation and the disposable CLI onboarding exercise passed. The user handles browser approval. On failure read the terminal message locally and check existing installations before retrying. The disposable project onboarding exercise covers creation, no-op reconciliation and revocation. Revert the instructions if reverting the agent pins.

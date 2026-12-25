@@ -1,8 +1,13 @@
 # down bad skills
 
-## Browser enrollment · v1.2.1
+## Start with a goal
 
-Native enrollment requests the default browser. Leave the private terminal visible for the verification code and progress. Use the displayed link on headless hosts.
+| Goal | What to use |
+| --- | --- |
+| Monitor this computer or VPS | The monitoring agent sends private host metrics. After browser approval it runs independently of the assistant. |
+| Ask questions about my infrastructure | [AI & Integrations → MCP](https://cockblock.vercel.app/app#developers?mcp) connects an assistant to one workspace with separate permission. |
+| Add a website or automate changes | Use the dashboard or review a project plan with the CLI. API credentials stay in the user's secret manager. |
+| Teach an assistant the workflow | Install a skill. This grants no access and installs no background service. |
 
 ## Assistant approvals
 
@@ -10,7 +15,7 @@ All seven skills prefer native approval choices. Chat is the fallback only when 
 
 ## Monitor a machine
 
-Give the assistant on the target host the prompt “Monitor this machine using https://cockblock.vercel.app/get-started.md”. The [setup skill](skills/downbad-setup/SKILL.md) uses a private terminal and browser approval on Windows, macOS or Linux with local Docker. The native agent handles browser enrollment. Windows runs the verified EXE as Administrator without a PowerShell script. No CLI login or MCP connection is needed.
+Give the assistant on the target host the prompt “Monitor this machine using https://cockblock.vercel.app/get-started.md”. The [setup skill](skills/downbad-setup/SKILL.md) guides you through browser approval. Select the workspace, confirm the machine and wait for its first report. The normal desktop flow needs no typed code. Use the private terminal fallback on SSH or if the browser cannot reach the installer. The native agent handles browser enrollment. Windows runs the verified EXE as Administrator without a PowerShell script. No CLI login or MCP connection is needed.
 
 ## First project
 
@@ -51,6 +56,6 @@ Run `npx skills add shady-labs/downbad-skills` to choose skills and installation
 
 ## Access
 
-Installation provides instructions only. Connect the [read-only MCP service](https://cockblock.vercel.app/docs#mcp) for investigations or use the [Go CLI](https://github.com/shady-labs/cockblock-api/blob/master/docs/cli.md) for scoped operations. Use one short-lived developer credential for the intended workspace. Keep keys outside chats and project files. Review proposed changes before granting write access. Revoke credentials in [Developers](https://cockblock.vercel.app/app#developers).
+Installation provides instructions only. Connect the [read-only MCP service](https://cockblock.vercel.app/docs#mcp) for investigations or use the [Go CLI](https://github.com/shady-labs/cockblock-api/blob/master/docs/cli.md) for scoped operations. Use one short-lived developer credential for the intended workspace. Keep keys outside chats and project files. Review proposed changes before granting write access. Revoke credentials in [AI & Integrations](https://cockblock.vercel.app/app#developers).
 
 [Onboarding](https://cockblock.vercel.app/get-started.md) · [REST API](https://cockblock.vercel.app/openapi.json) · [MIT license](LICENSE)
