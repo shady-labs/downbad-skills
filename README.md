@@ -1,5 +1,9 @@
 # down bad skills
 
+## Continuous integration
+
+[GitHub Actions](.github/workflows/ci.yml) runs on pull requests to master, pushes to master and manual runs. A pinned skills CLI lists the catalog. The validator compares discovery with each skill directory, YAML name, description, heading and README link. Run `npx --yes skills@1.12.2 add . --list > /tmp/downbad-discovery` and `python3 .github/validate.py /tmp/downbad-discovery` with PyYAML installed.
+
 Seven small workflows for coding assistants using [down bad](https://cockblock.vercel.app). Each skill works independently. Inspect the files before installing them.
 
 ```sh
