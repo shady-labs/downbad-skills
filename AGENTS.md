@@ -1,5 +1,7 @@
 # down bad skills
 
+For onboarding changes run the disposable exercise in tests/onboarding.md against the matching CLI. Keep private target values off the review plan. Verify read-only behavior, consent, a fresh sample, an empty repeat plan and revocation before claiming end-to-end coverage.
+
 ## Team updates
 
 - For roadmap questions, lead with the next relevant sprint and its goal. For sprint plans, progress reports and handoffs, summarize each relevant epic once across repositories. Use a short line with the epic link, current outcome or status, and next action. Surface blockers, decisions and failed or skipped checks even in a brief update.

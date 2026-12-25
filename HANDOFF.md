@@ -1,5 +1,9 @@
 # down bad skills handoff
 
+## Sprint 4.5 · project onboarding
+
+Ship after the compatible API, CLI and Developers UI. Validate the seven skills and run the [loopback exercise](tests/onboarding.md) with the matching CLI. The fixture simulates permission decisions. Browser consent and real token revocation are tested separately in the API and web suites. Confirm remote discovery after merge. On regression revert the setup guidance and retain the scoped-key route. Public marketplace work remains deferred.
+
 ## Sprint handoff
 
 Sprint 4.4 adds [five synthetic access cases](tests/access.md) to each independent skill. Run discovery and the validator, then check the assistant response against each transcript. Record any failures privately. The CI check covers instruction presence only. No live credentials are needed.

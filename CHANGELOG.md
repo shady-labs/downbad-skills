@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add browser consent, read-only discovery, duplicate matching and a repeatable setup and revocation exercise.
+
 - Add workspace, scope, revocation, untrusted output and write approval checks across all seven skills.
 
 - Summarize sprint progress by epic and expand individual tasks on request or when they need attention.
