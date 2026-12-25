@@ -1,0 +1,26 @@
+# down bad skills
+
+Seven small workflows for coding assistants using [down bad](https://cockblock.vercel.app). Each skill works independently. Inspect the files before installing them.
+
+```sh
+npx skills add shady-labs/downbad-skills --list
+npx skills add shady-labs/downbad-skills --skill downbad-investigate
+```
+
+Run `npx skills add shady-labs/downbad-skills` to choose skills and installation targets interactively.
+
+| Skill | Example request |
+| --- | --- |
+| [downbad-setup](skills/downbad-setup/SKILL.md) | Find a stable endpoint in this repo and propose a monitoring plan. |
+| [downbad-monitoring](skills/downbad-monitoring/SKILL.md) | Review changes to my existing checks before applying them. |
+| [downbad-investigate](skills/downbad-investigate/SKILL.md) | Did API failures begin before or after the release? |
+| [downbad-infrastructure](skills/downbad-infrastructure/SKILL.md) | Check memory pressure and Docker reporting on my server. |
+| [downbad-incident](skills/downbad-incident/SKILL.md) | Draft an update from the verified recovery timeline. |
+| [downbad-status-page](skills/downbad-status-page/SKILL.md) | Which components will be visible if I publish this page? |
+| [downbad-reliability](skills/downbad-reliability/SKILL.md) | Report seven-day uptime and gaps for each monitor. |
+
+## Access
+
+Installation provides instructions only. Connect the [read-only MCP service](https://cockblock.vercel.app/docs#mcp) for investigations or use the [Go CLI](https://github.com/shady-labs/cockblock-api/blob/master/docs/cli.md) for scoped operations. Use one short-lived developer credential for the intended workspace. Keep keys outside chats and project files. Review proposed changes before granting write access. Revoke credentials in [Developers](https://cockblock.vercel.app/app#developers).
+
+[Onboarding](https://cockblock.vercel.app/get-started.md) · [REST API](https://cockblock.vercel.app/openapi.json) · [MIT license](LICENSE)
