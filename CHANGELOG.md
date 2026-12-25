@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Native enrollment requests the default browser. Leave the private terminal visible for the verification code and progress. Use the displayed link on headless hosts.
+
 - All seven skills prefer native approval choices. Chat is the fallback only when interactive choices are unavailable. Declining stops the action.
 
 - Guide assistants to the verified native executable on Windows, macOS and Linux.
