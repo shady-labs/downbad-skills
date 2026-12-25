@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Route dashboard, machine, project and assistant requests independently. Explain interrupted enrollment and incomplete monitoring evidence without extra access.
+
 - Choose monitoring, assistant access or project setup independently. Explain browser approval, headless fallback and first-report verification.
 
 - Native enrollment requests the default browser. Leave the private terminal visible for the verification code and progress. Use the displayed link on headless hosts.

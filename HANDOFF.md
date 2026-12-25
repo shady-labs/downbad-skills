@@ -1,5 +1,11 @@
 # down bad skills handoff
 
+## Sprint 4.7 · Product quality
+
+[Agent reliability](https://github.com/shady-labs/downbad-agent/issues/28) covers machine-only setup and recovery. [Monitoring reliability](https://github.com/shady-labs/downbad-infra/issues/99) explains stale and partial observations. [Customer experience](https://github.com/shady-labs/downbad-interface/issues/72) separates websites, manual status, machines and assistant grants.
+
+Ship after compatible API, agent and dashboard updates. Test fixtures use disposable observations only. Local discovery, skill validation and the matching Go CLI rehearsal cover the catalog, a new reading, empty repeat plan and denied access. Remote discovery is a post-merge check. Revert guidance before reverting product links. Refresh installed copies manually. No service, credential or access change accompanies a skill update.
+
 ## Sprint 4.6 · Onboarding and product clarity
 
 Ship after /connect, the signed v1.3.0 agent and the matching public guide. The setup skill distinguishes machine monitoring, workspace questions and project changes. Never use existing browser cookies as implicit permission. On fallback the operator enters the code privately. Refresh installed skills after release. Roll back this guidance before reverting web pins.

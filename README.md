@@ -5,9 +5,15 @@
 | Goal | What to use |
 | --- | --- |
 | Monitor this computer or VPS | The monitoring agent sends private host metrics. After browser approval it runs independently of the assistant. |
-| Ask questions about my infrastructure | [AI & Integrations → MCP](https://cockblock.vercel.app/app#developers?mcp) connects an assistant to one workspace with separate permission. |
-| Add a website or automate changes | Use the dashboard or review a project plan with the CLI. API credentials stay in the user's secret manager. |
+| Ask questions about my infrastructure | [Integrations → Assistants](https://cockblock.vercel.app/app#developers?mcp) connects an assistant to one workspace with separate permission. |
+| Monitor a website | [Monitors](https://cockblock.vercel.app/app#monitors) → New monitor. Check the first result before setting up alerts. |
+| Share service status | [Status pages](https://cockblock.vercel.app/app#status) → Add component. Review the audience before publishing. No monitor required. |
+| Automate changes | [Integrations → API & CLI](https://cockblock.vercel.app/app#developers?api). Review the plan before granting writes. |
 | Teach an assistant the workflow | Install a skill. This grants no access and installs no background service. |
+
+## Troubleshooting
+
+For interrupted enrollment, confirm the existing machine and workspace before considering recovery. If a service is already installed, verify its first report without reinstalling. For uncertain health, check collector age and coverage separately from the last host report. See the [example decisions](tests/quality.md).
 
 ## Assistant approvals
 
@@ -56,6 +62,6 @@ Run `npx skills add shady-labs/downbad-skills` to choose skills and installation
 
 ## Access
 
-Installation provides instructions only. Connect the [read-only MCP service](https://cockblock.vercel.app/docs#mcp) for investigations or use the [Go CLI](https://github.com/shady-labs/cockblock-api/blob/master/docs/cli.md) for scoped operations. Use one short-lived developer credential for the intended workspace. Keep keys outside chats and project files. Review proposed changes before granting write access. Revoke credentials in [AI & Integrations](https://cockblock.vercel.app/app#developers).
+Installation provides instructions only. Connect the [read-only MCP service](https://cockblock.vercel.app/docs#mcp) for investigations or use the [Go CLI](https://github.com/shady-labs/cockblock-api/blob/master/docs/cli.md) for scoped operations. Use one short-lived developer credential for the intended workspace. Keep keys outside chats and project files. Review proposed changes before granting write access. Revoke credentials in [Integrations → Connections](https://cockblock.vercel.app/app#developers?connections).
 
 [Onboarding](https://cockblock.vercel.app/get-started.md) · [REST API](https://cockblock.vercel.app/openapi.json) · [MIT license](LICENSE)
