@@ -8,7 +8,7 @@
 | Ask questions about my infrastructure | [Integrations → Assistants](https://cockblock.vercel.app/app#developers?mcp) connects an assistant to one workspace with separate permission. |
 | Monitor a website | [Monitors](https://cockblock.vercel.app/app#monitors) → New monitor. Check the first result before setting up alerts. |
 | Share service status | [Status pages](https://cockblock.vercel.app/app#status) → Add component. Review the audience before publishing. No monitor required. |
-| Automate changes | [Integrations → API & CLI](https://cockblock.vercel.app/app#developers?api). Review the plan before granting writes. |
+| Automate changes | [Integrations → API & CLI](https://cockblock.vercel.app/app#developers?cli). Review the plan before granting writes. |
 | Teach an assistant the workflow | Install a skill. This grants no access and installs no background service. |
 
 ## Troubleshooting

@@ -4,7 +4,7 @@
 
 [Agent reliability](https://github.com/shady-labs/downbad-agent/issues/28) covers machine-only setup and recovery. [Monitoring reliability](https://github.com/shady-labs/downbad-infra/issues/99) explains stale and partial observations. [Customer experience](https://github.com/shady-labs/downbad-interface/issues/72) separates websites, manual status, machines and assistant grants.
 
-Ship after compatible API, agent and dashboard updates. Test fixtures use disposable observations only. Local discovery, skill validation and the matching Go CLI rehearsal cover the catalog, a new reading, empty repeat plan and denied access. Remote discovery is a post-merge check. Revert guidance before reverting product links. Refresh installed copies manually. No service, credential or access change accompanies a skill update.
+The agent v1.3.1 release and API quality contract are verified. Ship after the matching web guide. Use #developers?cli for the CLI installer and #developers?api for keys. Test fixtures use disposable observations only. Local discovery, skill validation and the matching Go CLI rehearsal cover the catalog, a new reading, empty repeat plan and denied access. Remote discovery is a post-merge check. Revert guidance before reverting product links. Refresh installed copies manually. No service, credential or access change accompanies a skill update.
 
 ## Sprint 4.6 · Onboarding and product clarity
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Link project setup directly to the CLI installer inside Integrations.
+
 - Route dashboard, machine, project and assistant requests independently. Explain interrupted enrollment and incomplete monitoring evidence without extra access.
 
 - Choose monitoring, assistant access or project setup independently. Explain browser approval, headless fallback and first-report verification.
