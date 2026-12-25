@@ -2,7 +2,7 @@
 
 ## Machine setup
 
-Publish after the interface and API support machine approval. Keep the [host guide](https://cockblock.vercel.app/get-started.md) authoritative for platform detection and checksums. Confirm discovery lists seven skills and that downbad-setup routes machines before project login. A disposable browser and API rehearsal covered all three platforms with synthetic reports. No customer installs or keys were used. Revert this guidance before reverting the web helpers.
+Agent v1.2.0 and interface aeed07a are live. Both public origins returned the verified six download pins, machine prompt and healthy application. Verify the command uses enroll and the Windows path requires no policy changes. Keep the [host guide](https://cockblock.vercel.app/get-started.md) authoritative for platform detection and checksums. Confirm discovery lists seven skills and that downbad-setup routes machines before project login. A disposable browser and API rehearsal covered all three platforms with synthetic reports. No customer installs or keys were used. Revert this guidance before reverting the native guide.
 
 ## Sprint 4.5 · project onboarding
 
