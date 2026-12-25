@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Route machine enrollment through the approved host installer before project setup.
+
 - Add browser consent, read-only discovery, duplicate matching and a repeatable setup and revocation exercise.
 
 - Add workspace, scope, revocation, untrusted output and write approval checks across all seven skills.

@@ -1,5 +1,9 @@
 # down bad skills
 
+## Monitor a machine
+
+Give the assistant on the target host the prompt “Monitor this machine using https://cockblock.vercel.app/get-started.md”. The [setup skill](skills/downbad-setup/SKILL.md) uses a private terminal and browser approval on Windows, macOS or Linux with local Docker. No CLI login or MCP connection is needed.
+
 ## First project
 
 Use [setup](skills/downbad-setup/SKILL.md) to compare public routes with existing checks. Browser sign-in starts read-only. Review the workspace and every proposed change before enabling monitor writes. Try the [disposable rehearsal](tests/onboarding.md).

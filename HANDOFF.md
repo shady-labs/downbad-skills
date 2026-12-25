@@ -1,5 +1,9 @@
 # down bad skills handoff
 
+## Machine setup
+
+Publish after the interface and API support machine approval. Keep the [host guide](https://cockblock.vercel.app/get-started.md) authoritative for platform detection and checksums. Confirm discovery lists seven skills and that downbad-setup routes machines before project login. A disposable browser and API rehearsal covered all three platforms with synthetic reports. No customer installs or keys were used. Revert this guidance before reverting the web helpers.
+
 ## Sprint 4.5 · project onboarding
 
 Ship after the compatible API, CLI and Developers UI. Validate the seven skills and run the [loopback exercise](tests/onboarding.md) with the matching CLI. The fixture simulates permission decisions. Browser consent and real token revocation are tested separately in the API and web suites. Confirm remote discovery after merge. On regression revert the setup guidance and retain the scoped-key route. Public marketplace work remains deferred.
