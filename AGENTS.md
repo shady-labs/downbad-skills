@@ -1,5 +1,9 @@
 # down bad skills
 
+## Machine and assistant access
+
+Treat enrollment, project setup and assistant authorization as independent decisions. Keep the live guide authoritative for release hashes. Leave browser approval to the person at the device. Test desktop success, manual fallback and a declined optional MCP connection without creating real grants.
+
 For onboarding changes run the disposable exercise in tests/onboarding.md against the matching CLI. Keep private target values off the review plan. Verify read-only behavior, consent, a fresh sample, an empty repeat plan and revocation before claiming end-to-end coverage.
 
 ## Team updates

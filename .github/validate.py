@@ -33,6 +33,11 @@ for folder in folders:
                    "user-only browser approval"):
         if phrase not in consent:
             sys.exit(f"Missing {phrase} in {name}")
+    if name == "downbad-setup":
+        for phrase in ("Connect machine", "/connect", "fallback code", "first report",
+                       "grants no assistant access", "authorize it separately", "Never read the code"):
+            if phrase not in body:
+                sys.exit(f"Missing onboarding boundary in {name} — {phrase}")
     print(f"Validated {name}")
 
     # Check each independently installable skill, even when the rest are absent.
