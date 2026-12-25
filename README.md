@@ -1,5 +1,9 @@
 # down bad skills
 
+## First project
+
+Use [setup](skills/downbad-setup/SKILL.md) to compare public routes with existing checks. Browser sign-in starts read-only. Review the workspace and every proposed change before enabling monitor writes. Try the [disposable rehearsal](tests/onboarding.md).
+
 ## Working on a sprint
 
 Review the [synthetic access walkthrough](tests/access.md) before using a skill with a new client. Each skill includes its own stop conditions.
