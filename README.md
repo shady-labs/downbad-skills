@@ -2,6 +2,8 @@
 
 ## Working on a sprint
 
+Review the [synthetic access walkthrough](tests/access.md) before using a skill with a new client. Each skill includes its own stop conditions.
+
 Ask your agent for the sprint goal and epic summaries. Ask for a breakdown of any epic when you need its tasks. See [team updates](AGENTS.md#team-updates).
 
 [Sprint epics](https://github.com/orgs/shady-labs/projects/1/views/1) · [All issues](https://github.com/orgs/shady-labs/projects/1/views/2)

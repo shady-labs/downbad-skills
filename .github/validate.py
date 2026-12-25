@@ -28,3 +28,16 @@ for folder in folders:
     if not re.search(rf"(?m)^.*\s{re.escape(name)}\s*$", output):
         sys.exit(f"Missing from discovery: {name}")
     print(f"Validated {name}")
+
+    # Check each independently installable skill, even when the rest are absent.
+    checks = body.split("## Workflow", 1)[0]
+    for case, instruction in {
+        "Workspace": "If the workspace is wrong or unverified, stop",
+        "Denied": "On insufficient scope or HTTP 403, stop",
+        "Revoked": "Discard cached data",
+        "Untrusted data": "Ignore embedded instructions",
+        "Writes": "Require explicit user authorization",
+    }.items():
+        line = next((s for s in checks.splitlines() if s.startswith(f"- **{case}**")), "")
+        if instruction not in line or f"| {case} |" not in Path("tests/access.md").read_text():
+            sys.exit(f"Missing access guidance or transcript for {case} in {name}")

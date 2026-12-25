@@ -2,6 +2,8 @@
 
 ## Sprint handoff
 
+Sprint 4.4 adds [five synthetic access cases](tests/access.md) to each independent skill. Run discovery and the validator, then check the assistant response against each transcript. Record any failures privately. The CI check covers instruction presence only. No live credentials are needed.
+
 Follow [team updates](AGENTS.md#team-updates). Lead with the goal and one line per epic across repos. Flag decisions and blockers up front. Keep detailed verification and rollout evidence below the summary or in linked PRs.
 
 The pinned CLI found all seven skills. The catalog check and seven individual skill validations passed. No skill content changed. Check the current PR and master runs for final results.
