@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Ask what to monitor before assuming a local machine. Cover remote and cloud VM selection, new-account setup, approved links between monitors and servers and independent checks for missing coverage.
+
 - Explain scheduled updates and platform permissions during setup. Guide existing hosts through one-time enablement, manual mode and verification after a failure or rollback.
 
 - Link project setup directly to the CLI installer inside Integrations.

@@ -1,6 +1,6 @@
 ---
 name: downbad-setup
-description: Monitor a website, computer or VPS, enable updates on an existing agent, publish a status page, connect a project, or set up AI access to down bad. Choose the workflow by the user’s goal and verify the result.
+description: Choose the intended local computer, remote server, cloud VM or website for monitoring. Set up host metrics and linked uptime checks, enable updates on an existing agent, publish a status page, connect a project, or set up AI access to down bad. Choose the workflow by the user’s goal and verify the result.
 ---
 
 # Set up down bad
@@ -18,6 +18,21 @@ description: Monitor a website, computer or VPS, enable updates on an existing a
 
 Choose the requested goal. If unclear, ask which outcome the user wants. Dashboard-only flows need the user's signed-in workspace and permission for that action. Do not add a CLI key, MCP grant or machine install implicitly.
 
+### Find the target and goal
+
+Start with the user's words. Resolve unknowns before inspecting a computer or preparing software. If the goal is clear, go directly to that workflow. Use native choices when available.
+
+- **Which target?** Offer this computer, remote server or VPS, cloud VM, Docker host, website or API, or a project. Never infer the installation target from where the assistant runs. If the user names an AWS instance, ask only for missing context about that instance.
+- **What coverage?** For a server offer host metrics, endpoint uptime or both. Treat Docker inventory, private checks, resource alerts, assistant access and public status as separate choices. An uptime-only request requires no agent. A monitor entry alone cannot confirm a running agent.
+- **Existing coverage?** Match the account, workspace and exact records first. A local service without a matching server calls for diagnosis. Do not reinstall. A single monitor plus no agent is consistent with an endpoint-only setup. Keep that check and offer host enrollment only if the customer wants metrics.
+
+### Remote server or cloud VM
+
+1. Resolve the exact host and environment from trusted operator records. For a cloud VM confirm provider, account or project, region and instance ID. For optional discovery, use **Add monitoring → Cloud VM** and AWS, Google Cloud or Azure. Only with authorization, ask the operator to run the shown read-only inventory command in their signed-in provider shell and paste just its filtered JSON directly into the local browser form. Never ask for credentials, raw account exports or inventory in chat. A selected row does not connect to or install on a VM.
+2. Use an existing authorized session on that host, such as SSH or AWS Systems Manager Session Manager. Confirm the OS hostname, architecture and expected instance using independent trusted evidence. Never run the installer on a laptop or development container as a fallback for a remote target. If access is missing, give the operator the private terminal steps below. Stop on a mismatch, an ambiguous target or an unavailable session. Keep access policies unchanged.
+3. Check for a running or stopped reporter and prior setup files on the confirmed host. A trusted checkout includes [optional local target checks](https://github.com/shady-labs/downbad-agent#optional-read-only-target-check). A hostname match alone cannot establish cloud identity. If already installed, use **Interrupted setup** below.
+4. Plan only requested coverage. With permission, use already authorized application configuration or existing dashboard observations to suggest services. Never probe undisclosed ports, guess paths, assume a public URL belongs to a VM or publish a private address. Include scope and proposed alerts for review. Do not automatically install, enable Docker access, link or send a notification.
+
 ### Monitor a website
 
 Guide the user to [Monitors → New monitor](https://cockblock.vercel.app/app#monitors). Confirm the public URL and review the private check settings. For automation, creation needs monitors:write and result verification needs monitors:read. Expect a new timestamped result. If still pending past the first interval, inspect the check schedule and target instead of creating another monitor.
@@ -26,13 +41,19 @@ Guide the user to [Monitors → New monitor](https://cockblock.vercel.app/app#mo
 
 Use [Status pages → Add component](https://cockblock.vercel.app/app#status) and select a manual component. This needs no monitoring agent or active monitor. For API use, inspect with status:read and change with status:write. Preview the audience and obtain explicit publication consent. Verify the intended component on the signed-out page. If missing, check publication settings and component source before retrying.
 
-### Monitor this computer or VPS
+### Collect host metrics on the verified machine
 
-1. Confirm the intended host and OS. Stop if running in a sandbox or on another machine. Check for an existing installation first. If already connected, verify reporting and stop unless the user requested updates. For a new host use [Infrastructure → Add server](https://cockblock.vercel.app/app#infrastructure) and the [current host guide](https://cockblock.vercel.app/get-started.md). Skip project discovery, CLI login and MCP.
-2. Before downloading, offer Approve installation and Decline. Explain that the installer opens the browser and sends hostname and OS for approval. Once connected it privately reports CPU, memory, disk, network and system information. Disclose that v1.4.0 and later schedule signed stable updates by default. Describe only the relevant host permissions below. For a manual-only request, include the local scheduling opt-out in the proposed installation. A decline stops the action.
-3. For AI setup, verify the OS, CPU and published SHA-256 before launching the executable with the single argument `enroll`. Respect OS policy. Windows needs Administrator permission, macOS a signed-in user and Linux local Docker and curl. Never change PowerShell policy.
-4. Only the user reviews the machine and workspace and selects **Connect machine** at `/connect`. On the same desktop the browser can verify the local installer automatically. Leave browser and OS prompts to the user. For SSH, a headless host or blocked local access, use the private terminal link and fallback code. Never read the code, capture the terminal, approve for the user or request secrets in chat.
-5. Wait for the running service and first report before saying monitoring is active. If the process stops or times out, check for an existing installation before any retry. Never repeat an installation automatically. Link to [Infrastructure](https://cockblock.vercel.app/app#infrastructure). Monitoring continues in the background. Stop here unless the user separately requests AI access.
+1. Confirm the intended host and OS. Stop if running in a sandbox or on another machine. Check for an existing installation first. If already connected, verify reporting and skip installation. Continue with only the remaining requested coverage. For a new host use [Infrastructure → Add server](https://cockblock.vercel.app/app#infrastructure) and the [current host guide](https://cockblock.vercel.app/get-started.md). Skip project discovery, CLI login and MCP. To include Docker inventory or private checks, have the operator configure these during initial **Add server** setup in a private terminal. Never request a generated command in chat. The native browser flow below collects host metrics only.
+2. Before downloading, offer Approve installation and Decline. Explain that the installer sends hostname and OS for approval. A desktop can open the browser. An SSH session needs a private interactive terminal. Once connected it privately reports CPU, memory, disk, network and system information. Disclose that v1.4.0 and later schedule signed stable updates by default. Describe only the relevant host permissions below. For a manual-only request, include the local scheduling opt-out in the proposed installation. A decline stops the action.
+3. For AI setup, verify the OS, CPU and published SHA-256. For SSH or headless enrollment, hand off to a private interactive terminal before launching, keeping the console out of assistant logs. Use the executable with the single argument `enroll`. Respect OS policy. Windows needs Administrator permission, macOS a signed-in user and Linux local Docker and curl. Never change PowerShell policy.
+4. New users choose **Create a free account** and save a passkey. Returning users choose **Sign in**. Preserve the pending request. Only the user reviews the expected short hostname, OS and workspace and selects **Connect machine** at `/connect`. On the same desktop the browser can verify the local installer automatically. Leave browser and OS prompts to the user. For SSH, a headless host or blocked local access, have the user run enrollment interactively and use the private terminal link and fallback code in their trusted browser within five minutes. If terminal output is visible to the assistant, stop before enrollment and hand off privately. Never read the code, capture the terminal, approve for the user or request secrets in chat.
+5. Wait for the running service and first report before saying monitoring is active. If the process stops or times out, check for an existing installation before any retry. Never repeat an installation automatically. Link to [Infrastructure](https://cockblock.vercel.app/app#infrastructure). Monitoring continues in the background. Verify any remaining requested coverage separately.
+
+### Verify the outcome
+
+For a combined setup, enroll only the missing host and keep its existing monitors. An endpoint can be shared across machines. Verify the intended service independently before linking. Use the signed-in dashboard only. Confirm the exact workspace, server and monitor, obtain approval, then use **Infrastructure → Linked monitors → Link monitor** or **Monitors → Linked servers → Link server** and review **Confirm link**. If a record changed or disappeared, stop and reselect. Refresh both views to verify the same pair. Neither a CLI key nor an MCP grant authorizes dashboard linking.
+
+Summarize what is working, what is pending and what the user can do next. Report host service and first report time, check results and timestamps, confirmed links, and any separately approved alerts or inventory. Omit unrelated sections. Never invent missing readings. A service without a fresh report is still pending. A healthy endpoint does not prove successful host enrollment. If the operator declines optional assistant access, leave monitoring running.
 
 ### Agent updates
 
