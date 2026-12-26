@@ -18,6 +18,8 @@ The same fixture attempts an unsupported email rule with a disposable address. E
 
 ## Combined host and uptime rehearsal
 
+Exercise **Server only** and **Server + public check** independently. Verify that a workspace change requires a new coverage choice. For a reporting host choose **Add uptime check** and confirm Website or Port before creating a monitor. Verify the server-derived name and exact link. A matching monitor requires review and retains its existing name. Test a separate opted-out recipient with no real delivery.
+
 Use the [synthetic cases](quality.md) for setup decisions. The CLI exercise above tests project changes. It cannot approve a machine or establish that a link exists.
 
 1. In a matching agent checkout run `go test ./cmd/downbad-agent -run 'TestEnrollmentTarget|TestCombinedEnrollment'` for endpoint validation and the disposable receiver. Leave the endpoint out of any stored service environment. No real installer is needed.

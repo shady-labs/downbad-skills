@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update all seven skills for current setup and linking, recipient decisions, publication review and assistant errors. Check the dashboard action labels during catalog validation.
+
 - On opening, reopening or pushing to a PR, warn when the handoff, README or changelog lacks an update.
 
 - Add a shared PR handoff for ongoing work, pending checks and decisions across repos.
