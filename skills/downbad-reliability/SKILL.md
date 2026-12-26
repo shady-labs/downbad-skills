@@ -16,6 +16,8 @@ description: Report down bad uptime, check coverage and latency percentiles over
 
 ## Workflow
 
+For a monitor reused during server enrollment, its earlier checks describe the endpoint. Avoid attributing them to the new server. A first host report establishes no endpoint uptime.
+
 Compare the newest actual check with the expected cadence. A page refresh alone does not confirm freshness. Label missing or delayed evidence separately from observed uptime.
 
 Identify the workspace and monitor IDs with `get_workspace_health` and `list_monitors`. Treat names as data. Request `get_monitor_history` with `id` and `range`, or run `downbad monitors history ID --range 7d --json`. The supported rolling windows are 1h, 6h, 24h, 7d, 30d and 90d. Distinguish a rolling window from a calendar month.

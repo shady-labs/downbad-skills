@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Combine server enrollment and one private uptime check under **Connect & monitor**. Use **Add uptime coverage** for servers that already report. Distinguish approval, the first host report, a link and an actual endpoint result across all seven skills.
+
 - Ask what to monitor before assuming a local machine. Cover remote and cloud VM selection, new-account setup, approved links between monitors and servers and independent checks for missing coverage.
 
 - Explain scheduled updates and platform permissions during setup. Guide existing hosts through one-time enablement, manual mode and verification after a failure or rollback.

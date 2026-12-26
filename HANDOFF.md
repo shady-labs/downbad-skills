@@ -1,5 +1,15 @@
 # down bad skills handoff
 
+## Sprint 4.9 · One approval for server health and uptime
+
+[Setup](skills/downbad-setup/SKILL.md) handles **Both**. A supported installer can propose the exact public endpoint only for enrollment via `DOWNBAD_MONITOR_TARGET`. Check the [live guide](https://cockblock.vercel.app/get-started.md) for release support and hashes. An older installer can use the endpoint field in the browser. The user approves the exact workspace, host and check. A first report triggers private creation or reuse and linking. A running service, accepted sample, link and availability result are separate evidence.
+
+Release these instructions last. Verify the deployed API, web approval and published installer support or browser fallback first. Keep the original server during recovery and use **Add uptime coverage** for an existing reporter. Revert only these guidance changes if the behavior becomes unavailable. Avoid stale hashes, duplicate writes, assistant-controlled approval or exposure of private endpoints.
+
+Local verification passed all seven skill validators, catalog discovery, the CLI loopback fixture and the agent target and combined enrollment tests. No customer machine or cloud account was used.
+
+See [test cases](tests/quality.md) and [rehearsal boundaries](tests/onboarding.md). Validate the seven local skills and catalog and repeat discovery against the published repository after merge. The disposable CLI rehearsal exercises the separate project workflow. Browser and agent tests own combined enrollment.
+
 ## Sprint 4.8 · Target-aware monitoring
 
 [Setup](skills/downbad-setup/SKILL.md) routes by intended host and coverage. Preserve the private headless flow from [agent #35](https://github.com/shady-labs/downbad-agent/pull/35) and the verified host permissions. The optional source checks add no privileges or binaries. Confirm both sides of a link in a signed-in workspace. Never substitute endpoint uptime for the agent's first report or assume the assistant can access a remote VM.
