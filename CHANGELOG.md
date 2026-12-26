@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Link the team briefing to the live delivery board and flag the pending India probe decision.
+
 - Guide users to Create alert and the Email or Webhook choices, including during an authorized workspace visit.
 
 - Guide users through verified email alerts for individual servers and uptime monitors. Keep recipient verification private, require separate consent for test sends and distinguish provider acceptance from inbox receipt.
