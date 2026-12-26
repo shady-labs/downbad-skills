@@ -1,6 +1,6 @@
 ---
 name: downbad-setup
-description: Monitor a website, computer or VPS, publish a status page, connect a project, or set up AI access to down bad. Choose the workflow by the user’s goal and verify the result.
+description: Monitor a website, computer or VPS, enable updates on an existing agent, publish a status page, connect a project, or set up AI access to down bad. Choose the workflow by the user’s goal and verify the result.
 ---
 
 # Set up down bad
@@ -28,10 +28,21 @@ Use [Status pages → Add component](https://cockblock.vercel.app/app#status) an
 
 ### Monitor this computer or VPS
 
-1. Use [Infrastructure → Add server](https://cockblock.vercel.app/app#infrastructure) for either Set up with AI or Install manually. Run on the intended host. Follow the [current host guide](https://cockblock.vercel.app/get-started.md). Skip project discovery, CLI login and MCP. Before downloading, offer Approve installation and Decline. Explain what is collected and that the installer opens the browser.
-2. Verify the OS, CPU and published SHA-256 before launching the executable with the single argument `enroll`. Respect OS policy. Windows needs Administrator permission, macOS a signed-in user and Linux local Docker and curl. Never change PowerShell policy.
-3. Only the user reviews the machine and workspace and selects **Connect machine** at `/connect`. On the same desktop the browser can verify the local installer automatically. Leave browser and OS prompts to the user. For SSH, a headless host or blocked local access, use the private terminal link and fallback code. Never read the code, capture the terminal, approve for the user or request secrets in chat.
-4. Wait for the first report before saying monitoring is active. If the process stops or times out, check for an existing installation before any retry. Never repeat an installation automatically. Link to [Infrastructure](https://cockblock.vercel.app/app#infrastructure). Monitoring continues in the background. Stop here unless the user separately requests AI access.
+1. Confirm the intended host and OS. Stop if running in a sandbox or on another machine. Check for an existing installation first. If already connected, verify reporting and stop unless the user requested updates. For a new host use [Infrastructure → Add server](https://cockblock.vercel.app/app#infrastructure) and the [current host guide](https://cockblock.vercel.app/get-started.md). Skip project discovery, CLI login and MCP.
+2. Before downloading, offer Approve installation and Decline. Explain that the installer opens the browser and sends hostname and OS for approval. Once connected it privately reports CPU, memory, disk, network and system information. Disclose that v1.4.0 and later schedule signed stable updates by default. Describe only the relevant host permissions below. For a manual-only request, include the local scheduling opt-out in the proposed installation. A decline stops the action.
+3. For AI setup, verify the OS, CPU and published SHA-256 before launching the executable with the single argument `enroll`. Respect OS policy. Windows needs Administrator permission, macOS a signed-in user and Linux local Docker and curl. Never change PowerShell policy.
+4. Only the user reviews the machine and workspace and selects **Connect machine** at `/connect`. On the same desktop the browser can verify the local installer automatically. Leave browser and OS prompts to the user. For SSH, a headless host or blocked local access, use the private terminal link and fallback code. Never read the code, capture the terminal, approve for the user or request secrets in chat.
+5. Wait for the running service and first report before saying monitoring is active. If the process stops or times out, check for an existing installation before any retry. Never repeat an installation automatically. Link to [Infrastructure](https://cockblock.vercel.app/app#infrastructure). Monitoring continues in the background. Stop here unless the user separately requests AI access.
+
+### Agent updates
+
+Match the existing workspace, server ID and local installation using authorized evidence. If unknown, stop. For an older or unmanaged host, use **Infrastructure → existing server → Agent updates**. Explain that the one-time enable command upgrades the reporter immediately, can briefly interrupt reporting and schedules future updates. Get approval for this change before downloading anything. Have the operator run the matching verified command once on that host. Never enroll again, paste a token into chat or change a service account.
+
+- Windows requires Administrator approval. The updater task runs as SYSTEM. The reporter stays on Local Service.
+- macOS uses the signed-in user's LaunchAgent without sudo.
+- Linux Docker uses the original Docker operator with a user systemd timer or cron. Use the native Linux option only for a verified supported systemd installation with separate root approval.
+
+A new install can skip scheduling with `DOWNBAD_AUTO_UPDATE=0` in the installer environment. On a managed machine, turning off **Automatic updates** keeps scheduled checks. Applying manually can replace the agent immediately outside its maintenance window and requires separate approval. A fresh report confirms monitoring. Verify the running version and updater state separately. On failure or rollback, inspect the existing service before further action.
 
 ### Interrupted setup
 

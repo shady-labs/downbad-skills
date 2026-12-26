@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explain scheduled updates and platform permissions during setup. Guide existing hosts through one-time enablement, manual mode and verification after a failure or rollback.
+
 - Link project setup directly to the CLI installer inside Integrations.
 
 - Route dashboard, machine, project and assistant requests independently. Explain interrupted enrollment and incomplete monitoring evidence without extra access.

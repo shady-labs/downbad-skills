@@ -23,6 +23,14 @@ All seven skills prefer native approval choices. Chat is the fallback only when 
 
 Give the assistant on the target host the prompt “Monitor this machine using https://cockblock.vercel.app/get-started.md”. The [setup skill](skills/downbad-setup/SKILL.md) guides you through browser approval. Select the workspace, confirm the machine and wait for its first report. The normal desktop flow needs no typed code. Use the private terminal fallback on SSH or if the browser cannot reach the installer. The native agent handles browser enrollment. Windows runs the verified EXE as Administrator without a PowerShell script. No CLI login or MCP connection is needed.
 
+## Agent updates
+
+New agent installations from v1.4.0 schedule signed stable updates by default. Windows uses a SYSTEM task separate from its reporting service. macOS uses a per-user LaunchAgent. Linux Docker uses the Docker operator’s user timer or cron. See [host requirements and local opt-out](https://github.com/shady-labs/downbad-agent#agent-updates).
+
+Already connected? Open [Infrastructure](https://cockblock.vercel.app/app#infrastructure), select the existing machine and open **Agent updates**. On an unmanaged host, run the matching enable command once. It upgrades the agent now, may briefly interrupt reporting and keeps the same machine and history. Do not add a second server.
+
+Turn off **Automatic updates** to keep checks and install manually. A manual apply can run outside your UTC window. After an upgrade, verify the expected version on a fresh report. Ask the [infrastructure skill](skills/downbad-infrastructure/SKILL.md) for help interpreting failures. Installing a skill does not install or update the agent.
+
 ## First project
 
 Use [setup](skills/downbad-setup/SKILL.md) to compare public routes with existing checks. Browser sign-in starts read-only. Review the workspace and every proposed change before enabling monitor writes. Try the [disposable rehearsal](tests/onboarding.md).

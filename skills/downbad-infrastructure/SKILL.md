@@ -1,6 +1,6 @@
 ---
 name: downbad-infrastructure
-description: Diagnose down bad agent reporting, CPU, memory, disk, network, Docker visibility or private check failures on a registered host.
+description: Diagnose down bad agent reporting, update failures, CPU, memory, disk, network, Docker visibility or private check failures on a registered host.
 ---
 
 # Inspect infrastructure
@@ -24,6 +24,15 @@ Use `list_servers` with servers:read and match the host by ID in the correct wor
 2. For historical metrics call `get_server_metrics` with `id` and `range`, such as 6h. For each bucket the arrays contain CPU %, memory %, disk %, receive kB/s and transmit kB/s in that order. Divide sums by count. Across buckets divide combined sums by combined counts, take maxima of peaks and report missing intervals separately.
 3. Compare `list_containers` and `list_private_checks` against the host sample time. Missing Docker permissions can hide every container. A private failure from one agent says nothing about reachability from other networks.
 4. Give the affected host, timestamps, observed values and next diagnostic step. Distinguish high throughput from saturation unless link capacity is known. Keep remediation such as restarts, token rotation and Docker access changes separate from inspection.
+
+### Agent update status
+
+Use **Infrastructure → existing server → Agent updates** for the requested machine. The CLI and MCP inventory do not expose the update policy. Never infer browser permission from an existing login. If no authorized view is available, ask the operator for the displayed version, last report and update state only.
+
+- A missing version can mean a legacy reporter. A host can report normally without an updater. Do not reinstall or enroll a second time. Enabling updates on the host upgrades it immediately and schedules future signed stable releases. Require separate permission before any such change.
+- **Check for updates** queues a request. It does not confirm installation. Automatic rollout is staged and respects a daily UTC window of at least five minutes, including overnight windows. An empty pin follows stable releases. A pin must be the installed version or newer.
+- Manual mode still checks releases. The local apply command can bypass the maintenance window. Explain the potential reporting gap and get explicit approval before an immediate update. Do not change policy during an investigation.
+- On failure or rollback, compare the last check with the running service and a fresh report from the same server. A target version or healthy previous reporter cannot prove an upgrade succeeded. Stop before retrying or changing permissions.
 
 ### Interrupted setup
 
