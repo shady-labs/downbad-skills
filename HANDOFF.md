@@ -1,5 +1,13 @@
 # down bad skills handoff
 
+## Agent lifecycle · v1.4.0
+
+Merge only after [API #117](https://github.com/shady-labs/downbad-infra/pull/117), [agent #33](https://github.com/shady-labs/downbad-agent/pull/33), published signed v1.4.0 assets and verified installer pins in both the API and web guide. The gateway must preserve the running version header. Keep release hashes in the live guide. Existing hosts use their own Agent updates command once. Do not rerun enrollment.
+
+Setup now discloses the Windows SYSTEM task, macOS user session and Linux Docker operator requirements. The infrastructure skill distinguishes monitoring, scheduled checks, manual application and rollback. Neither skill grants browser control or assistant access.
+
+Local catalog discovery and both validators passed for all seven skills. The CLI v1.1.2 loopback exercise covered read-only planning, one approved change, a fresh check, a no-op repeat and revoked access. A separate disposable Chrome and API run with simulated reporter requests verified continuity, settings and failure states. It did not execute host installation commands. Use [synthetic prompts](tests/quality.md) to review operator decisions. After merge verify remote discovery and refresh installed skill copies. Revert this guidance first if the product rollout is reversed.
+
 ## Sprint 4.7 · Product quality
 
 [Agent reliability](https://github.com/shady-labs/downbad-agent/issues/28) covers machine-only setup and recovery. [Monitoring reliability](https://github.com/shady-labs/downbad-infra/issues/99) explains stale and partial observations. [Customer experience](https://github.com/shady-labs/downbad-interface/issues/72) separates websites, manual status, machines and assistant grants.

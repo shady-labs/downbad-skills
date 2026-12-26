@@ -4,6 +4,8 @@
 
 Treat enrollment, project setup and assistant authorization as independent decisions. Keep the live guide authoritative for release hashes. Leave browser approval to the person at the device. Test desktop success, manual fallback and a declined optional MCP connection without creating real grants.
 
+Keep the reporting service, privileged updater and assistant access separate. For lifecycle changes match the [agent guide](https://github.com/shady-labs/downbad-agent#agent-updates) and signed-in Infrastructure controls. Disclose scheduler privileges before installation. Keep version hashes in the live guide. Never prescribe a second enrollment to update a connected machine. Verify continuity on the same server ID and distinguish a check request, running version and rollback.
+
 For onboarding changes run the disposable exercise in tests/onboarding.md against the matching CLI. Keep private target values off the review plan. Verify read-only behavior, consent, a fresh sample, an empty repeat plan and revocation before claiming end-to-end coverage.
 
 ## Team updates
