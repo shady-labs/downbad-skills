@@ -1,6 +1,6 @@
 ---
 name: downbad-monitoring
-description: Create or reconcile down bad HTTP and TCP monitors, change intervals or visibility, and review downbad.yaml plans for an existing workspace.
+description: Create or reconcile down bad HTTP and TCP monitors, change intervals or visibility, set up uptime email alerts in the dashboard, and review downbad.yaml plans for an existing workspace.
 ---
 
 # Manage down bad monitors
@@ -15,6 +15,10 @@ description: Create or reconcile down bad HTTP and TCP monitors, change interval
 - **Consent** — For a requested action that needs consent, show the exact action, host or workspace, impact and visibility without secrets. Use the client's native question tool when available (Codex request_user_input, Claude Code AskUserQuestion, Gemini CLI ask_user or equivalent). Offer Approve and Decline and wait for an explicit choice. Only if no interactive tool is available, ask in chat and wait for an explicit yes. On decline, dismissal, timeout, tool failure or unclear input, stop. Never retry a declined prompt in chat. Reconfirm if the scope changes. Skip extra prompts for authorized reads and previews. Client consent never replaces OS permissions, access scopes or user-only browser approval. Separate installation, browser control, access grants, change proposals, alerts and public posts. Only the user may approve a pending proposal in down bad.
 
 ## Workflow
+
+For email alerts, guide the user to the signed-in [Alerts](https://cockblock.vercel.app/app#alerts) dashboard only. No CLI, MCP or provider credentials are needed. **Connect & monitor** does not authorize notifications. Confirm the exact workspace, server or uptime monitor and events. Never expand one target to all or assume a link covers both. If email is unavailable, stop and leave webhooks unchanged.
+
+Only the user enters recipients. Obtain separate approval for verification sends, rule changes and test messages. Each recipient verifies privately. Never request, read or open verification links or tokens. Select only verified recipients. Check for an equivalent rule before saving. Report a queued test, provider acceptance and confirmed inbox receipt separately. For an email-only request, stop here.
 
 Confirm whether the request is for endpoint availability, host metrics or both. If the user wants CPU or memory on a remote host, identify the intended machine and direct them to **Infrastructure**. A URL check cannot collect these metrics. Never infer the target from the assistant's computer. Check existing coverage before creating anything.
 

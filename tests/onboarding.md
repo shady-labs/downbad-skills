@@ -12,6 +12,10 @@ Run `python3 tests/onboarding.py /absolute/path/to/downbad` with a local CLI bui
 
 Confirm the user can stop at the read-only plan. After approval verify one new reading, the empty second plan, no extra creation and rejected reads and writes after simulated revocation. A fixture pass cannot establish that a real service is healthy.
 
+## Email boundary
+
+The same fixture attempts an unsupported email rule with a disposable address. Expect a local error, zero requests and no private input in output. The valid monitor-only plan must make no notification writes. Use the [synthetic prompts](quality.md) for the assistant decisions. The fixture never sends mail and cannot confirm inbox delivery.
+
 ## Combined host and uptime rehearsal
 
 Use the [synthetic cases](quality.md) for setup decisions. The CLI exercise above tests project changes. It cannot approve a machine or establish that a link exists.

@@ -1,6 +1,6 @@
 ---
 name: downbad-setup
-description: Set up down bad for a local computer, remote server, cloud VM, website or project. Choose Both to combine host metrics with a linked uptime check in one browser approval. Also covers existing agent updates, assistant access and standalone status pages.
+description: Set up down bad for a local computer, remote server, cloud VM, website or project. Choose Both to combine host metrics with a linked uptime check in one browser approval. Also covers dashboard email alerts, agent updates, assistant access and standalone status pages.
 ---
 
 # Set up down bad
@@ -36,6 +36,14 @@ Start with the user's words. Resolve unknowns before inspecting a computer or pr
 ### Monitor a website
 
 Guide the user to [Monitors → New monitor](https://cockblock.vercel.app/app#monitors). Confirm the public URL and review the private check settings. For automation, creation needs monitors:write and result verification needs monitors:read. Expect a new timestamped result. If still pending past the first interval, inspect the check schedule and target instead of creating another monitor.
+
+### Email alerts
+
+For email alerts, guide the user to the signed-in [Alerts](https://cockblock.vercel.app/app#alerts) dashboard only. No CLI, MCP or provider credentials are needed. **Connect & monitor** does not authorize notifications. Confirm the exact workspace, server or uptime monitor and events. Never expand one target to all or assume a link covers both. If email is unavailable, stop and leave webhooks unchanged.
+
+Only the user enters recipients. Obtain separate approval for verification sends, rule changes and test messages. Each recipient verifies privately. Never request, read or open verification links or tokens. Select only verified recipients. Check for an equivalent rule before saving. Report a queued test, provider acceptance and confirmed inbox receipt separately.
+
+In **New email alert**, choose the source explicitly. **Infrastructure → Set up alerts** preselects the current server. Review the selection and recovery settings. For host metrics agree on thresholds, sustained duration and cooldown. The user enters a new address in the form, expanding **Add recipient** if needed, and chooses **Send verification**. Once verified, the user selects the confirmed address and chooses **Save email alert**. A separately requested **Send test** contacts the selected recipients. Check delivery history before retrying a delayed message.
 
 ### Publish standalone status
 

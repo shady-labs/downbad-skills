@@ -1,5 +1,11 @@
 # down bad skills handoff
 
+## Sprint 4.10 · Email alerts
+
+Roll out this guidance after the API and signed-in Alerts dashboard. Use [setup](skills/downbad-setup/SKILL.md) for the optional email workflow. The assistant can explain the steps. The user controls verification sends, rule changes and tests. Mailbox holders verify privately. Host enrollment, linking and notification consent remain independent. Keep email history out of the webhook MCP workflow.
+
+Run the [synthetic prompts](tests/quality.md) and [CLI rehearsal](tests/onboarding.md), then verify seven-skill discovery locally and after merge. API and browser tests must use fake delivery. If Brevo is unavailable, leave email unconfigured and preserve existing webhook routing. Revert this guidance if the dashboard contract changes. No CLI or agent release is needed.
+
 ## Agent v1.5.0
 
 The [agent release](https://github.com/shady-labs/downbad-agent/releases/tag/v1.5.0) supports one public endpoint in the enrollment process environment. Pull versions and hashes from the live setup guide. A new Windows elevation or older installer may require entering the endpoint in the browser. Keep **Both** selected and deny a mismatch. Publish after the API and web pins are verified. Validate all seven folders, run the CLI loopback rehearsal and confirm remote discovery. If prefill becomes unavailable, retain the user-entered browser flow.
