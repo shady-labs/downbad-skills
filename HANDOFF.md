@@ -1,5 +1,11 @@
 # down bad skills handoff
 
+## Sprint 4.8 · Target-aware monitoring
+
+[Setup](skills/downbad-setup/SKILL.md) routes by intended host and coverage. Preserve the private headless flow from [agent #35](https://github.com/shady-labs/downbad-agent/pull/35) and the verified host permissions. The optional source checks add no privileges or binaries. Confirm both sides of a link in a signed-in workspace. Never substitute endpoint uptime for the agent's first report or assume the assistant can access a remote VM.
+
+Publish guidance only after dashboard links, cloud selection and the agent target guide are available. Validate the seven local and remote catalog entries, the [synthetic prompts](tests/quality.md) and the disposable [onboarding fixture](tests/onboarding.md). All seven skill validators and local discovery passed. The v1.1.2 disposable CLI fixture confirmed one new reading, no duplicate on repeat and denial after revocation. No production credentials or cloud changes are needed. Revert these instructions if product labels or permissions regress.
+
 ## Agent lifecycle · v1.4.0
 
 Merge only after [API #117](https://github.com/shady-labs/downbad-infra/pull/117), [agent #33](https://github.com/shady-labs/downbad-agent/pull/33), published signed v1.4.0 assets and verified installer pins in both the API and web guide. The gateway must preserve the running version header. Keep release hashes in the live guide. Existing hosts use their own Agent updates command once. Do not rerun enrollment.

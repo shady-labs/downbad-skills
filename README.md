@@ -4,7 +4,7 @@
 
 | Goal | What to use |
 | --- | --- |
-| Monitor this computer or VPS | The monitoring agent sends private host metrics. After browser approval it runs independently of the assistant. |
+| Monitor a local computer, remote server or cloud VM | The monitoring agent sends private host metrics. After browser approval it runs independently of the assistant. |
 | Ask questions about my infrastructure | [Integrations → Assistants](https://cockblock.vercel.app/app#developers?mcp) connects an assistant to one workspace with separate permission. |
 | Monitor a website | [Monitors](https://cockblock.vercel.app/app#monitors) → New monitor. Check the first result before setting up alerts. |
 | Share service status | [Status pages](https://cockblock.vercel.app/app#status) → Add component. Review the audience before publishing. No monitor required. |
@@ -19,9 +19,17 @@ For interrupted enrollment, confirm the existing machine and workspace before co
 
 All seven skills prefer native approval choices. Chat is the fallback only when interactive choices are unavailable. Declining stops the action.
 
-## Monitor a machine
+## Choose what to monitor
 
-Give the assistant on the target host the prompt “Monitor this machine using https://cockblock.vercel.app/get-started.md”. The [setup skill](skills/downbad-setup/SKILL.md) guides you through browser approval. Select the workspace, confirm the machine and wait for its first report. The normal desktop flow needs no typed code. Use the private terminal fallback on SSH or if the browser cannot reach the installer. The native agent handles browser enrollment. Windows runs the verified EXE as Administrator without a PowerShell script. No CLI login or MCP connection is needed.
+> Set up monitoring for me using https://cockblock.vercel.app/get-started.md
+
+The [setup skill](skills/downbad-setup/SKILL.md) asks about missing details. For example, “Monitor my AWS production VM and check my website” means host metrics and availability. It needs the exact target, a verified session on that host and the approved public endpoint. A monitor alone cannot supply server metrics.
+
+1. Choose **Add monitoring → Cloud VM** for AWS, Google Cloud or Azure. Optional provider inventory stays in your browser. Never send credentials or inventory to the assistant. Confirm the actual instance separately.
+2. Run approved host setup on the target in an authorized session. For SSH, use a private interactive terminal. Open the displayed link in your own browser, create an account or sign in, check the workspace and host, then approve. Leave codes out of chat. Desktop verification normally needs no typed code. No CLI login or MCP grant is required.
+3. Check **Infrastructure** for a fresh sample and **Monitors** for a timestamped check. With both records present, use **Linked monitors → Link monitor** on the server. Verify the reverse link on the monitor. These are private dashboard relationships. They do not create services or change public visibility.
+
+If a reporter exists locally but the server is missing, check the original workspace and registration before any retry. Do not create another entry to diagnose a missing one.
 
 ## Agent updates
 

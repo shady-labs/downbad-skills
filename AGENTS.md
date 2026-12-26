@@ -1,5 +1,9 @@
 # down bad skills
 
+## Target-aware setup
+
+Resolve the intended environment before requesting downloads. Test endpoint-only, host-only, both, remote mismatch and existing-agent recovery using synthetic examples. Never infer cloud access from local tooling. Keep the guide prompt, consent language and dashboard-only linking paths aligned with the web release.
+
 ## Machine and assistant access
 
 Treat enrollment, project setup and assistant authorization as independent decisions. Keep the live guide authoritative for release hashes. Leave browser approval to the person at the device. Test desktop success, manual fallback and a declined optional MCP connection without creating real grants.
