@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Guide users through verified email alerts for individual servers and uptime monitors. Keep recipient verification private, require separate consent for test sends and distinguish provider acceptance from inbox receipt.
+
 - Explain v1.5.0 prefill and how to keep both checks selected when Windows elevation clears the endpoint.
 
 - Combine server enrollment and one private uptime check under **Connect & monitor**. Use **Add uptime coverage** for servers that already report. Distinguish approval, the first host report, a link and an actual endpoint result across all seven skills.

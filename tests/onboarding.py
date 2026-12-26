@@ -14,6 +14,7 @@ binary = Path(sys.argv[1]).resolve()
 token = "dbk_" + secrets.token_urlsafe(32)
 items = [{"name": "Homepage", "target": "https://www.example.org/", "type": "http"}]
 access = "read"
+requests = []
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -26,6 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(json.dumps(obj).encode())
 
     def handle_api(self):
+        requests.append((self.command, self.path))
         if access == "revoked" or self.headers.get("Authorization") != "Bearer " + token:
             return self.reply(401, {})
         if self.path == "/v1/workspace" and self.command == "GET":
@@ -47,7 +49,8 @@ class Handler(BaseHTTPRequestHandler):
 with HTTPServer(("127.0.0.1", 0), Handler) as server, tempfile.TemporaryDirectory() as d:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     env = dict(os.environ, DOWNBAD_TOKEN=token, DOWNBAD_URL=f"http://127.0.0.1:{server.server_port}")
-    Path(d, "downbad.yaml").write_text("""version: 1
+    config = Path(d, "downbad.yaml")
+    config.write_text("""version: 1
 workspace: example
 monitors:
   - name: API health
@@ -66,6 +69,22 @@ monitors:
         assert not p.returncode, p.stderr
         return json.loads(p.stdout)
 
+    # Email recipients belong to the dashboard. An unsupported address in
+    # a plan must fail locally, even before applying its valid monitor.
+    monitor_only = config.read_text()
+    recipient = "oncall@example.invalid"
+    config.write_text(monitor_only + f"""alerts:
+  - name: Test recipient
+    event: infrastructure
+    email: {recipient}
+""")
+    invalid = subprocess.run([binary, "apply", "--yes", "--json"], cwd=d, env=env,
+                             capture_output=True, text=True, timeout=10)
+    assert invalid.returncode and not requests
+    for private in (recipient, token):
+        assert private not in invalid.stdout + invalid.stderr
+
+    config.write_text(monitor_only)
     run("validate")
     plan = run("plan")
     assert len(plan["changes"]) == 1 and len(items) == 1
@@ -81,5 +100,7 @@ monitors:
     run("status", denied=401)
     run("monitors", "create", "https://api.example.org/health", denied=401)
     assert len(items) == 2
+    assert all(method == "GET" or (method, path) == ("POST", "/v1/monitors")
+               for method, path in requests)
     server.shutdown()
-    print("One fresh check, no duplicate, revoked reads and writes denied")
+    print("Unsupported email rule rejected locally, one fresh check, no duplicate, revoked reads and writes denied")
