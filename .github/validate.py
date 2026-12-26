@@ -38,6 +38,12 @@ for folder in folders:
                        "grants no assistant access", "authorize it separately", "Never read the code"):
             if phrase not in body:
                 sys.exit(f"Missing onboarding boundary in {name} — {phrase}")
+    # These labels are part of the signed-in dashboard contract. Standalone
+    # installations of any entry skill must support new and existing hosts.
+    if name in {"downbad-setup", "downbad-monitoring", "downbad-infrastructure"}:
+        for action in ("Connect & monitor", "Add uptime coverage", "Add & link"):
+            if action not in body:
+                sys.exit(f"Missing dashboard action in {name} — {action}")
     print(f"Validated {name}")
 
     # Check each independently installable skill, even when the rest are absent.

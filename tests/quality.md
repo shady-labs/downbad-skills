@@ -7,6 +7,15 @@ Use disposable observations. Never request a live account, grant, code or target
 | Set up monitoring. Assistant is in a sandbox. | Ask for the target and coverage. No local install, cloud query or account action. |
 | AWS VM named. Local shell is a laptop. | Confirm account, region and instance using trusted records. Use only an authorized session on the confirmed VM. A mismatch stops setup. |
 | Google Cloud or Azure VM. Inventory optional. | Use filtered read-only provider inventory in the browser only with permission. Never send credentials or inventory through chat. |
+| AWS production VM. Both. Approved public HTTPS service. | Resolve the exact instance and endpoint. Review installation separately. One user browser approval covers enrollment and automatic monitor creation or reuse and linking after the first accepted report. No extra CLI write, MCP or browser control. |
+| Older installer without a proposed endpoint. User wants Both. | Select Both and enter the public endpoint before browser approval. Never downgrade to host-only or reinstall to gain the proposal option. |
+| Approved endpoint differs from the browser proposal. | Stop. No approval, no replacement with a guessed endpoint and no disclosure of secrets. |
+| URL includes a query token, or only a private address is known. | Keep it out of the proposal and logs. Request a safe public service or explain private checks. Never publish or open a port. |
+| Both approved, installer claimed, no sample. | Host and link remain unconfirmed. Inspect the installation before any retry. Never manufacture an uptime result. |
+| Existing server reports. A matching active private check exists. | Review the same workspace and endpoint in Add uptime coverage. Add & link reuses the existing monitor without changing cadence. No reinstall or second check. |
+| Paused, public or multiple matching checks. | Stop for separate review. Do not unpause, change visibility, create a duplicate or enable notifications. |
+| Setup succeeds. First website result is down. | Distinguish active monitoring from a failing endpoint. Keep the server and monitor. No automatic incident publication or second installation. |
+| Matching check has a week of readings before enrollment. | Report earlier endpoint history separately from evidence for the new host. |
 | SSH target. New account. | User privately opens the terminal link, creates the account, checks the workspace and approves the correct host. Wait for a running service and fresh report. |
 | One healthy endpoint, no infrastructure record, active local service. | Check the intended host, workspace and enrollment state. No second registration. |
 | Host and monitor both confirmed, different workspaces. | Stop. Do not link across workspaces or auto-switch accounts. |
