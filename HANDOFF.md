@@ -1,5 +1,9 @@
 # down bad skills handoff
 
+## God Mode and alert creation
+
+Publish after the web picker and visit-aware API. Keep all sends and rule changes in the reviewed browser workspace. The recipient confirms privately. The assistant never accepts a verification link or assumes an administrator can verify an address. Recheck the seven skills and the alert scenarios in tests/quality.md. Revert these navigation hints if the dashboard rolls back.
+
 ## Sprint 4.10 · Email alerts
 
 Roll out this guidance after the API and signed-in Alerts dashboard. Use [setup](skills/downbad-setup/SKILL.md) for the optional email workflow. The assistant can explain the steps. The user controls verification sends, rule changes and tests. Mailbox holders verify privately. Host enrollment, linking and notification consent remain independent. Keep email history out of the webhook MCP workflow.
