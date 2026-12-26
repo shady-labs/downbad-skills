@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a shared PR handoff for ongoing work, pending checks and decisions across repos.
+
 - Link the team briefing to the live delivery board and flag the pending India probe decision.
 
 - Guide users to Create alert and the Email or Webhook choices, including during an authorized workspace visit.
