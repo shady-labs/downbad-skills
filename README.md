@@ -12,6 +12,10 @@
 | Automate changes | [Integrations → API & CLI](https://cockblock.vercel.app/app#developers?cli). Review the plan before granting writes. |
 | Teach an assistant the workflow | Install a skill. This grants no access and installs no background service. |
 
+## Combined enrollment
+
+The [setup guide](https://cockblock.vercel.app/get-started.md) lists the verified downloads. Agent v1.5.0 adds endpoint prefill to **Connect & monitor**. Review the exact machine, workspace and public endpoint. If the endpoint field is empty, choose **Both** and fill it in before approval. Already connected servers use **Add uptime coverage**.
+
 ## Troubleshooting
 
 For interrupted enrollment, confirm the existing machine and workspace before considering recovery. If a service is already installed, verify its first report without reinstalling. For uncertain health, check collector age and coverage separately from the last host report. See the [example decisions](tests/quality.md).
