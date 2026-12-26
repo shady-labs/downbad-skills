@@ -1,5 +1,9 @@
 # down bad skills handoff
 
+## Agent v1.5.0
+
+The [agent release](https://github.com/shady-labs/downbad-agent/releases/tag/v1.5.0) supports one public endpoint in the enrollment process environment. Pull versions and hashes from the live setup guide. A new Windows elevation or older installer may require entering the endpoint in the browser. Keep **Both** selected and deny a mismatch. Publish after the API and web pins are verified. Validate all seven folders, run the CLI loopback rehearsal and confirm remote discovery. If prefill becomes unavailable, retain the user-entered browser flow.
+
 ## Sprint 4.9 · One approval for server health and uptime
 
 [Setup](skills/downbad-setup/SKILL.md) handles **Both**. A supported installer can propose the exact public endpoint only for enrollment via `DOWNBAD_MONITOR_TARGET`. Check the [live guide](https://cockblock.vercel.app/get-started.md) for release support and hashes. An older installer can use the endpoint field in the browser. The user approves the exact workspace, host and check. A first report triggers private creation or reuse and linking. A running service, accepted sample, link and availability result are separate evidence.
