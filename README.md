@@ -8,7 +8,7 @@
 | Monitor a server and its website together | Choose **Both**. Review one public endpoint and approve **Connect & monitor**. The check and its link stay private. |
 | Ask questions about my infrastructure | [Integrations → Assistants](https://cockblock.vercel.app/app#developers?mcp) connects an assistant to one workspace with separate permission. |
 | Monitor a website | [Monitors](https://cockblock.vercel.app/app#monitors) → New monitor. Check the first result before setting up alerts. |
-| Get email alerts | [Alerts](https://cockblock.vercel.app/app#alerts) → New email alert. Choose the server or monitor to watch and verify the recipient privately. |
+| Get email alerts | [Alerts](https://cockblock.vercel.app/app#alerts) → Create alert → Email. Choose the server or monitor to watch and verify the recipient privately. |
 | Share service status | [Status pages](https://cockblock.vercel.app/app#status) → Add component. Review the audience before publishing. No monitor required. |
 | Automate changes | [Integrations → API & CLI](https://cockblock.vercel.app/app#developers?cli). Review the plan before granting writes. |
 | Teach an assistant the workflow | Install a skill. This grants no access and installs no background service. |
@@ -21,7 +21,7 @@ The [setup guide](https://cockblock.vercel.app/get-started.md) lists the verifie
 
 > Help me get an email if my production server stops reporting or recovers.
 
-In the signed-in workspace, open **Alerts → New email alert** when available. Choose the exact server for host health or the monitor for endpoint availability. A link between the two does not subscribe you to both. Review thresholds and recovery options.
+In the signed-in workspace, open **Alerts → Create alert → Email** when available. Choose the exact server for host health or the monitor for endpoint availability. A link between the two does not subscribe you to both. Review thresholds and recovery options.
 
 Enter each new address in the dashboard, expanding **Add recipient** if needed, and choose **Send verification**. The recipient confirms privately in their inbox. Select verified recipients and choose **Save email alert**. **Send test** sends a real message. Check delivery history and confirm receipt before relying on the rule. If delivery is unavailable, check with the workspace operator.
 
