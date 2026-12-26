@@ -1,5 +1,16 @@
 # down bad skills handoff
 
+## Current priorities and pending decisions
+
+**Snapshot · 26 Dec 2026.** Follow [Team updates](AGENTS.md#team-updates) and refresh the [live board](https://github.com/orgs/shady-labs/projects/1/views/2) before briefing a teammate. At review, no cards were In Progress. Older rollout notes below describe their own release dates.
+
+- **Shipped** — Sprint 4.9 linked server and endpoint setup with [agent v1.5.0](https://github.com/shady-labs/downbad-agent/releases/tag/v1.5.0). Sprint 4.10 added verified email alerts, audited admin controls and branded messages ([web](https://github.com/shady-labs/downbad-interface/pull/91), [API](https://github.com/shady-labs/downbad-infra/pull/124), [setup guidance](https://github.com/shady-labs/downbad-skills/pull/30)). Provider acceptance was confirmed. Gmail rendering still needs recipient feedback.
+- **P1 decision** — [Explain slow HTTP 200 checks and choose an India probe](https://github.com/shady-labs/downbad-infra/issues/125) was Todo / Later. A US East check took 567 ms against a 500 ms limit. Explain the warning first. Decide whether to trial a hosted Mumbai probe or a team-only Delhi test with the host owner’s permission, who owns it, the budget ceiling and how regional failures affect alerts. No provider, spend or sprint is approved.
+- **Next numbered milestone** — Sprint 5 covers [asset inventory and findings](https://github.com/shady-labs/downbad-infra/issues/80) and the [security dashboard](https://github.com/shady-labs/downbad-interface/issues/54). The [roadmap](https://github.com/shady-labs/downbad-interface/blob/master/IDEAS.md#proposed-roadmap) keeps performance work conditional on measurements.
+- **In this repo** — Describe only shipped monitoring options. [Public AI distribution](https://github.com/shady-labs/downbad-skills/issues/14) remains deferred until the product name, domain and publisher identity are settled. No marketplace submission is approved.
+
+**Briefing verification** — All seven skill validators, local discovery and the isolated CLI onboarding rehearsal passed locally. Check the docs PR for hosted results. This update requires no release.
+
 ## God Mode and alert creation
 
 Publish after the web picker and visit-aware API. Keep all sends and rule changes in the reviewed browser workspace. The recipient confirms privately. The assistant never accepts a verification link or assumes an administrator can verify an address. Recheck the seven skills and the alert scenarios in tests/quality.md. Revert these navigation hints if the dashboard rolls back.
