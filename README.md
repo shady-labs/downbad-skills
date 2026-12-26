@@ -4,6 +4,8 @@
 
 For work still on a branch, check the [open PRs](https://github.com/shady-labs/downbad-skills/pulls) and their [parallel work notes](AGENTS.md#keep-parallel-work-visible).
 
+On PRs to master, **Check handoff and docs (advisory)** warns in the Checks tab if HANDOFF.md, README.md or CHANGELOG.md lacks added lines. Push an update to rerun it. The check reviews the cumulative diff and leaves merging available.
+
 ## Start with a goal
 
 | Goal | What to use |
