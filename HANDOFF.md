@@ -1,5 +1,11 @@
 # pninefive skills handoff
 
+## Trial and ongoing invitations · 27 Dec 2026
+
+[Web #132](https://github.com/shady-labs/downbad-interface/issues/132) keeps the 24-hour trial default. The admin offers ongoing hosting at invitation or during an active trial. The host alone approves it and the Windows service. Check the signed probe-v0.3.0 and the [synthetic conversations](tests/quality.md#delhi-pilot). Keep onboarding limited to seven published skills.
+
+Release owner validates the catalog locally and remotely and checks the live labels after the API, Windows release and web deployment. Record results on the PR. A mismatch means stop before installation. Preserve Quick test as a separate option. No live invitation in QA.
+
 ## Catalog continuity · 27 Dec 2026
 
 [Skills #37](https://github.com/shady-labs/downbad-skills/issues/37) under [web #125](https://github.com/shady-labs/downbad-interface/issues/125). Includes guided Delhi pairing from #40. Keep the publisher, seven IDs and saved CLI connections. [Evidence, onboarding scenarios and rollback](tests/continuity.md). The setup skill now explains passkey recovery without moving private enrollment links.

@@ -2,7 +2,7 @@
 
 ## Private probe invitations
 
-Keep Quick test optional. Never consume a private link, request the device code or confirm pairing for the host. Check the signed Windows build, browser labels, activity and withdrawal path before publishing guidance.
+Keep Quick test optional. Keep the default 24-hour trial distinct from ongoing invitations, voluntary promotion and Windows service approval. Test both refusal and local uninstall. Never consume a private link, request the device code or confirm pairing for the host. Check the signed Windows build, browser labels, activity and withdrawal path before publishing guidance.
 
 ## Target-aware setup
 

@@ -1,5 +1,7 @@
 # pninefive skills
 
+**Windows volunteers** · A 24-hour trial runs in the foreground. **Skip trial** offers ongoing hosting immediately. An existing volunteer can also accept or decline a later offer. The browser and Windows approvals belong to the volunteer.
+
 **Invited to contribute a Delhi reading?** Open your private link on Windows x64. The [guided setup](skills/downbad-setup/SKILL.md#delhi-checks-and-community-probes) covers local verification, automatic pairing and withdrawal. The three-request quick test is optional.
 
 Use the [pninefive setup guide](https://pninefive.xyz/get-started.md) for the current platform download and checksum. Existing CLI sessions and agent enrollments stay on their original trusted host. Keep using the installed skill IDs.
