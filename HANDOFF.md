@@ -1,5 +1,13 @@
 # pninefive skills handoff
 
+## New Delhi pilot · 27 Dec 2026
+
+[Skills #38](https://github.com/shady-labs/downbad-skills/issues/38) under [web #132](https://github.com/shady-labs/downbad-interface/issues/132) keeps seven skill IDs. Setup handles the invited path. Infrastructure and monitoring redirect volunteer requests before any workspace action. [Synthetic conversations](tests/quality.md#delhi-pilot) cover refusal, withdrawal and incomplete evidence.
+
+Seven skill validators, pinned local discovery, catalog and route checks passed. The loopback CLI rehearsal rejected unsupported email locally, recorded a fresh sample, created no duplicate and denied revoked access. These tests do not exercise a live volunteer. CI and remote discovery remain pending.
+
+Release owner should verify the [probe](https://github.com/shady-labs/downbad-agent/issues/50) and [browser controls](https://github.com/shady-labs/downbad-interface/issues/134) before merging, then check remote discovery. Verify the signed Windows x64 release `probe-v0.1.0` before merging guidance. Invitations stay closed until the pilot operator enables them separately. Default to [Quick test](https://pninefive.xyz/delhi) if either is unavailable. No live host enrollment, installer or new skill listing is implied. Revert this guidance independently if controls drift.
+
 ## Distribution · 27 Dec 2026
 
 Use the [pninefive setup guide](https://pninefive.xyz/get-started.md) for the current platform download and checksum. Existing CLI sessions and agent enrollments stay on their original trusted host. Keep using the installed skill IDs.

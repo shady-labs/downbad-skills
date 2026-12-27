@@ -25,6 +25,12 @@ On PRs to master, **Check handoff and docs (advisory)** warns in the Checks tab 
 | Automate changes | [Integrations → API & CLI](https://pninefive.xyz/app#developers?cli). Review the plan before granting writes. |
 | Teach an assistant the workflow | Install a skill. This grants no access and installs no background service. |
 
+## Check from New Delhi
+
+- **“How fast is pninefive from my Delhi PC?”** Use [Quick test](https://pninefive.xyz/delhi). Run one command for three manual health requests. Paste results into the page and share the summary privately only if you choose.
+- **“Can I volunteer this connection?”** The [setup skill](skills/downbad-setup/SKILL.md#delhi-checks-and-community-probes) checks eligibility, the signed worker and browser consent. The pilot defaults off. Its first signed build targets Windows x64 only. A download alone does not authorize participation. Until enabled with a verified matching release, only the manual test is available. No public signup or MCP connection.
+- **“Track CPU and RAM on this PC.”** Use normal host monitoring. The monitoring agent never enrolls you in the pilot.
+
 ## Combined enrollment
 
 The [setup guide](https://pninefive.xyz/get-started.md) lists the verified downloads. Agent v1.5.0 adds endpoint prefill to **Connect & monitor**. Review the exact machine, workspace and public endpoint. If the endpoint field is empty, choose **Server + public check** and fill it in before approval. Already connected servers use **Add uptime check**.
