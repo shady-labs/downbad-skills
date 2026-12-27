@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep all seven existing skill IDs. Test fresh and upgraded copies and guide returning users to the old passkey option without sharing a code.
+
 - Guide invited Delhi hosts through the private link, Windows verification, local code match and first reading without exchanging device IDs.
 
 - Separate the Delhi quick test, invite-only probe and personal host monitoring. Keep private approvals in the browser and require a fresh accepted reading before confirming participation.
