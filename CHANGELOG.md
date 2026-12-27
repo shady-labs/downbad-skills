@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep all seven existing skill IDs. Test fresh and upgraded copies and guide returning users to the old passkey option without sharing a code.
+
 - Separate the Delhi quick test, invite-only probe and personal host monitoring. Keep private approvals in the browser and require a fresh accepted reading before confirming participation.
 
 - Use the [pninefive setup guide](https://pninefive.xyz/get-started.md) for the current platform download and checksum. Existing CLI sessions and agent enrollments stay on their original trusted host. Keep using the installed skill IDs.

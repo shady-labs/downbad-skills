@@ -36,8 +36,15 @@ for folder in folders:
                    "user-only browser approval"):
         if phrase not in consent:
             sys.exit(f"Missing {phrase} in {name}")
+    if re.search(r"(?i)(?:overline-pilot|cockblock)(?:-api)?\.vercel\.app", body):
+        sys.exit(f"Use the canonical guide for new instructions in {name}")
     if name == "downbad-setup":
-        for phrase in ("Connect machine", "/connect", "fallback code", "first report",
+        for phrase in ("Which target?", "What coverage?", "host metrics, endpoint uptime or both",
+                       "Skip installation for an existing reporter", "Windows needs Administrator",
+                       "macOS a signed-in user", "Linux local Docker", "Docker inventory or private checks",
+                       "https://pninefive.xyz/get-started.md", "https://pninefive.xyz/docs/account.md",
+                       "Create a free account", "Sign in", "Use my old passkey", "Never ask for passkeys or codes",
+                       "Changing workspace clears draft choices", "first accepted report", "Connect machine", "/connect", "fallback code", "first report",
                        "grants no assistant access", "authorize it separately", "Never read the code"):
             if phrase not in body:
                 sys.exit(f"Missing onboarding boundary in {name} — {phrase}")

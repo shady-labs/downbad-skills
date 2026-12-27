@@ -1,5 +1,11 @@
 # pninefive skills handoff
 
+## Catalog continuity · 27 Dec 2026
+
+[Skills #37](https://github.com/shady-labs/downbad-skills/issues/37) under [web #125](https://github.com/shady-labs/downbad-interface/issues/125). Keep the publisher, seven IDs and saved CLI connections. [Evidence, onboarding scenarios and rollback](tests/continuity.md). The setup skill now explains passkey recovery without moving private enrollment links.
+
+Local discovery, all seven metadata checks, fresh and upgraded copies, consent and target rules, CLI loopback rehearsal and public links passed. Synthetic checks do not prove physical prompts or customer login. Before closing, confirm the web, API and signed-agent gates and rerun remote discovery on merged master. Restore the previous source if discovery breaks. Keep [distribution #14](https://github.com/shady-labs/downbad-skills/issues/14) separate.
+
 ## New Delhi pilot · 27 Dec 2026
 
 [Skills #38](https://github.com/shady-labs/downbad-skills/issues/38) under [web #132](https://github.com/shady-labs/downbad-interface/issues/132) keeps seven skill IDs. Setup handles the invited path. Infrastructure and monitoring redirect volunteer requests before any workspace action. [Synthetic conversations](tests/quality.md#delhi-pilot) cover refusal, withdrawal and incomplete evidence.
