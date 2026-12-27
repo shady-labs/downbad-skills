@@ -1,4 +1,6 @@
-# down bad skills
+# pninefive skills
+
+Install the existing `downbad-*` skills from shady-labs. The command and directory names stay compatible through the pninefive transition. See [Epic #116](https://github.com/shady-labs/downbad-interface/issues/116) for rollout details.
 
 [Current priorities and pending decisions](HANDOFF.md#current-priorities-and-pending-decisions) · [Live delivery board](https://github.com/orgs/shady-labs/projects/1/views/2) · [Roadmap](https://github.com/shady-labs/downbad-interface/blob/master/IDEAS.md)
 
@@ -53,7 +55,7 @@ The [setup skill](skills/downbad-setup/SKILL.md) asks about missing details. For
 
 1. Choose **Add monitoring**, the intended coverage and **Cloud VM** for AWS, Google Cloud or Azure. Optional provider inventory stays in your browser. Never send credentials or inventory to the assistant. Confirm the actual instance separately.
 2. Run approved host setup on the target in an authorized session. For SSH, use a private interactive terminal. Open the displayed link in your own browser, create an account or sign in, check the workspace and host, then choose **Server only** or **Server + public check** if the installer has no preselected endpoint. Leave codes out of chat. Desktop verification normally needs no typed code. No CLI login or MCP grant is required.
-3. For **Server + public check**, check the proposed public URL or TCP host and port. If no endpoint was supplied, enter one in the browser. Choose **Connect & monitor**. Once the server reports, down bad automatically creates a private uptime monitor or reuses a compatible active private check and links it to the server. This requires no further monitor approval. External notifications and public status updates stay separate.
+3. For **Server + public check**, check the proposed public URL or TCP host and port. If no endpoint was supplied, enter one in the browser. Choose **Connect & monitor**. Once the server reports, pninefive automatically creates a private uptime monitor or reuses a compatible active private check and links it to the server. This requires no further monitor approval. External notifications and public status updates stay separate.
 4. Check **Infrastructure** for a fresh sample, the link and a timestamped uptime result. A failed check means the endpoint needs attention. A pending result leaves uptime unknown.
 
 Already reporting? Device uptime is automatic. Open **Infrastructure → your server → Add uptime check** for a public service. Choose **Website uptime** or **Port uptime**. Confirm the endpoint and choose **Create monitor**, or **Link an existing monitor** after checking the ID and existing links. The outgoing IP alone cannot identify the service. A new check uses the server name. Rename it later in Monitors.
@@ -86,7 +88,7 @@ Choose an epic for a coordinated release or pick an unblocked child issue to con
 
 [GitHub Actions](.github/workflows/ci.yml) runs on pull requests to master, pushes to master and manual runs. A pinned skills CLI lists the catalog. The validator compares discovery with each skill directory, YAML name, description, heading and README link. Run `npx --yes skills@1.12.2 add . --list > /tmp/downbad-discovery` and `python3 .github/validate.py /tmp/downbad-discovery` with PyYAML installed.
 
-Seven small workflows for coding assistants using [down bad](https://cockblock.vercel.app). Each skill works independently. Inspect the files before installing them.
+Seven small workflows for coding assistants using [pninefive](https://cockblock.vercel.app). Each skill works independently. Inspect the files before installing them.
 
 ```sh
 npx skills add shady-labs/downbad-skills --list

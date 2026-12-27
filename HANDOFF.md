@@ -1,4 +1,12 @@
-# down bad skills handoff
+# pninefive skills handoff
+
+## pninefive transition · 27 Dec 2026
+
+[Epic #116](https://github.com/shady-labs/downbad-interface/issues/116) · Local branch `brand/pninefive` across all four repositories. Use pninefive in the seven assistant skill descriptions and instructions. Install the existing `downbad-*` skills from shady-labs. The command and directory names stay compatible through the pninefive transition.
+
+All seven quick validators, pinned skills discovery, catalog checks and the disposable onboarding rehearsal against the matching local CLI passed.
+
+Pending maintainer review. Confirm the matching web and API copy before publishing. Hold directory submissions for [#14](https://github.com/shady-labs/downbad-skills/issues/14) pending verified links and publisher identity. No production change.
 
 ## Current priorities and pending decisions
 
