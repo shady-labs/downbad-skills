@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Guide invited Delhi hosts through the private link, Windows verification, local code match and first reading without exchanging device IDs.
+
 - Separate the Delhi quick test, invite-only probe and personal host monitoring. Keep private approvals in the browser and require a fresh accepted reading before confirming participation.
 
 - Use the [pninefive setup guide](https://pninefive.xyz/get-started.md) for the current platform download and checksum. Existing CLI sessions and agent enrollments stay on their original trusted host. Keep using the installed skill IDs.
