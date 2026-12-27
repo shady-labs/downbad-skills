@@ -1,4 +1,8 @@
-# down bad skills
+# pninefive skills
+
+Install the existing `downbad-*` skills from shady-labs. The command and directory names stay compatible through the pninefive transition. See [Epic #116](https://github.com/shady-labs/downbad-interface/issues/116) for rollout details.
+
+Start with [the canonical guide](https://pninefive.xyz/get-started.md). Keep the seven installed skill names and publisher identifiers stable.
 
 [Current priorities and pending decisions](HANDOFF.md#current-priorities-and-pending-decisions) · [Live delivery board](https://github.com/orgs/shady-labs/projects/1/views/2) · [Roadmap](https://github.com/shady-labs/downbad-interface/blob/master/IDEAS.md)
 
@@ -12,16 +16,16 @@ On PRs to master, **Check handoff and docs (advisory)** warns in the Checks tab 
 | --- | --- |
 | Monitor a local computer, remote server or cloud VM | The monitoring agent sends private host metrics. After browser approval it runs independently of the assistant. |
 | Monitor a server and its website together | Choose **Server + public check**. Review one public endpoint and approve **Connect & monitor**. The check and its link stay private. |
-| Ask questions about my infrastructure | [Integrations → Assistants](https://cockblock.vercel.app/app#developers?mcp) connects an assistant to one workspace with separate permission. |
-| Monitor a website | [Monitors](https://cockblock.vercel.app/app#monitors) → New monitor. Check the first result before setting up alerts. |
-| Get email alerts | [Alerts](https://cockblock.vercel.app/app#alerts) → Create alert → Email. Choose the server or monitor to watch and verify the recipient privately. |
-| Share service status | [Status pages](https://cockblock.vercel.app/app#status) → Add service. Review the audience before publishing. No monitor required. |
-| Automate changes | [Integrations → API & CLI](https://cockblock.vercel.app/app#developers?cli). Review the plan before granting writes. |
+| Ask questions about my infrastructure | [Integrations → Assistants](https://pninefive.xyz/app#developers?mcp) connects an assistant to one workspace with separate permission. |
+| Monitor a website | [Monitors](https://pninefive.xyz/app#monitors) → New monitor. Check the first result before setting up alerts. |
+| Get email alerts | [Alerts](https://pninefive.xyz/app#alerts) → Create alert → Email. Choose the server or monitor to watch and verify the recipient privately. |
+| Share service status | [Status pages](https://pninefive.xyz/app#status) → Add service. Review the audience before publishing. No monitor required. |
+| Automate changes | [Integrations → API & CLI](https://pninefive.xyz/app#developers?cli). Review the plan before granting writes. |
 | Teach an assistant the workflow | Install a skill. This grants no access and installs no background service. |
 
 ## Combined enrollment
 
-The [setup guide](https://cockblock.vercel.app/get-started.md) lists the verified downloads. Agent v1.5.0 adds endpoint prefill to **Connect & monitor**. Review the exact machine, workspace and public endpoint. If the endpoint field is empty, choose **Server + public check** and fill it in before approval. Already connected servers use **Add uptime check**.
+The [setup guide](https://pninefive.xyz/get-started.md) lists the verified downloads. Agent v1.5.0 adds endpoint prefill to **Connect & monitor**. Review the exact machine, workspace and public endpoint. If the endpoint field is empty, choose **Server + public check** and fill it in before approval. Already connected servers use **Add uptime check**.
 
 ## Email alerts
 
@@ -47,13 +51,13 @@ All seven skills prefer native approval choices. Chat is the fallback only when 
 
 ## Choose what to monitor
 
-> Set up monitoring for me using https://cockblock.vercel.app/get-started.md
+> Set up monitoring for me using https://pninefive.xyz/get-started.md
 
 The [setup skill](skills/downbad-setup/SKILL.md) asks about missing details. For example, “Monitor my AWS production VM and check my website” means host metrics and availability. It needs the exact target, a verified session on that host and the approved public endpoint. A monitor alone cannot supply server metrics.
 
 1. Choose **Add monitoring**, the intended coverage and **Cloud VM** for AWS, Google Cloud or Azure. Optional provider inventory stays in your browser. Never send credentials or inventory to the assistant. Confirm the actual instance separately.
 2. Run approved host setup on the target in an authorized session. For SSH, use a private interactive terminal. Open the displayed link in your own browser, create an account or sign in, check the workspace and host, then choose **Server only** or **Server + public check** if the installer has no preselected endpoint. Leave codes out of chat. Desktop verification normally needs no typed code. No CLI login or MCP grant is required.
-3. For **Server + public check**, check the proposed public URL or TCP host and port. If no endpoint was supplied, enter one in the browser. Choose **Connect & monitor**. Once the server reports, down bad automatically creates a private uptime monitor or reuses a compatible active private check and links it to the server. This requires no further monitor approval. External notifications and public status updates stay separate.
+3. For **Server + public check**, check the proposed public URL or TCP host and port. If no endpoint was supplied, enter one in the browser. Choose **Connect & monitor**. Once the server reports, pninefive automatically creates a private uptime monitor or reuses a compatible active private check and links it to the server. This requires no further monitor approval. External notifications and public status updates stay separate.
 4. Check **Infrastructure** for a fresh sample, the link and a timestamped uptime result. A failed check means the endpoint needs attention. A pending result leaves uptime unknown.
 
 Already reporting? Device uptime is automatic. Open **Infrastructure → your server → Add uptime check** for a public service. Choose **Website uptime** or **Port uptime**. Confirm the endpoint and choose **Create monitor**, or **Link an existing monitor** after checking the ID and existing links. The outgoing IP alone cannot identify the service. A new check uses the server name. Rename it later in Monitors.
@@ -64,7 +68,7 @@ If a reporter exists locally but the server is missing, check the original works
 
 New agent installations from v1.4.0 schedule signed stable updates by default. Windows uses a SYSTEM task separate from its reporting service. macOS uses a per-user LaunchAgent. Linux Docker uses the Docker operator’s user timer or cron. See [host requirements and local opt-out](https://github.com/shady-labs/downbad-agent#agent-updates).
 
-Already connected? Open [Infrastructure](https://cockblock.vercel.app/app#infrastructure), select the existing machine and open **Agent updates**. On an unmanaged host, run the matching enable command once. It upgrades the agent now, may briefly interrupt reporting and keeps the same machine and history. Do not add a second server.
+Already connected? Open [Infrastructure](https://pninefive.xyz/app#infrastructure), select the existing machine and open **Agent updates**. On an unmanaged host, run the matching enable command once. It upgrades the agent now, may briefly interrupt reporting and keeps the same machine and history. Do not add a second server.
 
 Turn off **Automatic updates** to keep checks and install manually. A manual apply can run outside your UTC window. After an upgrade, verify the expected version on a fresh report. Ask the [infrastructure skill](skills/downbad-infrastructure/SKILL.md) for help interpreting failures. Installing a skill does not install or update the agent.
 
@@ -86,7 +90,7 @@ Choose an epic for a coordinated release or pick an unblocked child issue to con
 
 [GitHub Actions](.github/workflows/ci.yml) runs on pull requests to master, pushes to master and manual runs. A pinned skills CLI lists the catalog. The validator compares discovery with each skill directory, YAML name, description, heading and README link. Run `npx --yes skills@1.12.2 add . --list > /tmp/downbad-discovery` and `python3 .github/validate.py /tmp/downbad-discovery` with PyYAML installed.
 
-Seven small workflows for coding assistants using [down bad](https://cockblock.vercel.app). Each skill works independently. Inspect the files before installing them.
+Seven small workflows for coding assistants using [pninefive](https://pninefive.xyz). Each skill works independently. Inspect the files before installing them.
 
 ```sh
 npx skills add shady-labs/downbad-skills --list
@@ -107,6 +111,6 @@ Run `npx skills add shady-labs/downbad-skills` to choose skills and installation
 
 ## Access
 
-Installation provides instructions only. Connect the [read-only MCP service](https://cockblock.vercel.app/docs#mcp) for investigations or use the [Go CLI](https://github.com/shady-labs/cockblock-api/blob/master/docs/cli.md) for scoped operations. Use one short-lived developer credential for the intended workspace. Keep keys outside chats and project files. Review proposed changes before granting write access. Revoke credentials in [Integrations → Connections](https://cockblock.vercel.app/app#developers?connections).
+Installation provides instructions only. Connect the [read-only MCP service](https://pninefive.xyz/docs#mcp) for investigations or use the [Go CLI](https://github.com/shady-labs/downbad-infra/blob/master/docs/cli.md) for scoped operations. Use one short-lived developer credential for the intended workspace. Keep keys outside chats and project files. Review proposed changes before granting write access. Revoke credentials in [Integrations → Connections](https://pninefive.xyz/app#developers?connections).
 
-[Onboarding](https://cockblock.vercel.app/get-started.md) · [REST API](https://cockblock.vercel.app/openapi.json) · [MIT license](LICENSE)
+[Onboarding](https://pninefive.xyz/get-started.md) · [REST API](https://pninefive.xyz/openapi.json) · [MIT license](LICENSE)
