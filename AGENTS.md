@@ -2,9 +2,11 @@
 
 ## Target-aware setup
 
+Keep the three setup, infrastructure and monitoring entry skills aligned with the current controls. Check the labels against the matching interface release and update the discovery validator and synthetic cases together. Distinguish automatic device uptime, an optional external check and independent notification consent.
+
 Resolve the intended environment before requesting downloads. Test endpoint-only, host-only, both, remote mismatch and existing-agent recovery using synthetic examples. Never infer cloud access from local tooling. Keep the guide prompt, consent language and signed-in linking paths aligned with the web release.
 
-For **Both**, the user reviews the exact host, workspace and public endpoint once via **Connect & monitor**. Server-only enrollment, install consent, OS permissions and optional grants stay separate. Preserve default private visibility, first-report gating, compatible monitor reuse and existing-host recovery. Test an occupied target, an old installer, denied consent and a partial result. Never add a second monitor write to the approved workflow. Use the current hosted guide for installer capabilities and the [rehearsal](tests/onboarding.md) for cross-repo checks.
+For **Server + public check**, the user reviews the exact host, workspace and public endpoint once via **Connect & monitor**. Server-only enrollment, install consent, OS permissions and optional grants stay separate. Preserve default private visibility, first-report gating, compatible monitor reuse and existing-host recovery. Test an occupied target, an old installer, denied consent and a partial result. Never add a second monitor write to the approved workflow. Use the current hosted guide for installer capabilities and the [rehearsal](tests/onboarding.md) for cross-repo checks.
 
 ## Machine and assistant access
 

@@ -11,17 +11,17 @@ On PRs to master, **Check handoff and docs (advisory)** warns in the Checks tab 
 | Goal | What to use |
 | --- | --- |
 | Monitor a local computer, remote server or cloud VM | The monitoring agent sends private host metrics. After browser approval it runs independently of the assistant. |
-| Monitor a server and its website together | Choose **Both**. Review one public endpoint and approve **Connect & monitor**. The check and its link stay private. |
+| Monitor a server and its website together | Choose **Server + public check**. Review one public endpoint and approve **Connect & monitor**. The check and its link stay private. |
 | Ask questions about my infrastructure | [Integrations → Assistants](https://cockblock.vercel.app/app#developers?mcp) connects an assistant to one workspace with separate permission. |
 | Monitor a website | [Monitors](https://cockblock.vercel.app/app#monitors) → New monitor. Check the first result before setting up alerts. |
 | Get email alerts | [Alerts](https://cockblock.vercel.app/app#alerts) → Create alert → Email. Choose the server or monitor to watch and verify the recipient privately. |
-| Share service status | [Status pages](https://cockblock.vercel.app/app#status) → Add component. Review the audience before publishing. No monitor required. |
+| Share service status | [Status pages](https://cockblock.vercel.app/app#status) → Add service. Review the audience before publishing. No monitor required. |
 | Automate changes | [Integrations → API & CLI](https://cockblock.vercel.app/app#developers?cli). Review the plan before granting writes. |
 | Teach an assistant the workflow | Install a skill. This grants no access and installs no background service. |
 
 ## Combined enrollment
 
-The [setup guide](https://cockblock.vercel.app/get-started.md) lists the verified downloads. Agent v1.5.0 adds endpoint prefill to **Connect & monitor**. Review the exact machine, workspace and public endpoint. If the endpoint field is empty, choose **Both** and fill it in before approval. Already connected servers use **Add uptime coverage**.
+The [setup guide](https://cockblock.vercel.app/get-started.md) lists the verified downloads. Agent v1.5.0 adds endpoint prefill to **Connect & monitor**. Review the exact machine, workspace and public endpoint. If the endpoint field is empty, choose **Server + public check** and fill it in before approval. Already connected servers use **Add uptime check**.
 
 ## Email alerts
 
@@ -35,6 +35,10 @@ The [setup skill](skills/downbad-setup/SKILL.md) can guide you without MCP, a CL
 
 ## Troubleshooting
 
+- If setup shows a failed public check and a fresh server report, review the endpoint and probe result. Keep the running agent.
+- A recipient who wants to stop email from one workspace can open the stop link in an alert, review the workspace and masked address, then confirm privately. Opening it alone makes no change.
+- If the assistant cannot connect, check the intended workspace and granted permissions. For throttling or temporary service errors, keep the connection and retry a read later.
+
 For interrupted enrollment, confirm the existing machine and workspace before considering recovery. If a service is already installed, verify its first report without reinstalling. For uncertain health, check collector age and coverage separately from the last host report. See the [example decisions](tests/quality.md).
 
 ## Assistant approvals
@@ -47,12 +51,12 @@ All seven skills prefer native approval choices. Chat is the fallback only when 
 
 The [setup skill](skills/downbad-setup/SKILL.md) asks about missing details. For example, “Monitor my AWS production VM and check my website” means host metrics and availability. It needs the exact target, a verified session on that host and the approved public endpoint. A monitor alone cannot supply server metrics.
 
-1. Choose **Add monitoring → Cloud VM** for AWS, Google Cloud or Azure. Optional provider inventory stays in your browser. Never send credentials or inventory to the assistant. Confirm the actual instance separately.
-2. Run approved host setup on the target in an authorized session. For SSH, use a private interactive terminal. Open the displayed link in your own browser, create an account or sign in, check the workspace and host, then choose **Server only** or **Both** if the installer has no preselected endpoint. Leave codes out of chat. Desktop verification normally needs no typed code. No CLI login or MCP grant is required.
-3. For **Both**, check the proposed public URL or TCP host and port. If no endpoint was supplied, enter one in the browser. Choose **Connect & monitor**. Once the server reports, down bad automatically creates a private uptime monitor or reuses a compatible active private check and links it to the server. This requires no further monitor approval. External notifications and public status updates stay separate.
+1. Choose **Add monitoring**, the intended coverage and **Cloud VM** for AWS, Google Cloud or Azure. Optional provider inventory stays in your browser. Never send credentials or inventory to the assistant. Confirm the actual instance separately.
+2. Run approved host setup on the target in an authorized session. For SSH, use a private interactive terminal. Open the displayed link in your own browser, create an account or sign in, check the workspace and host, then choose **Server only** or **Server + public check** if the installer has no preselected endpoint. Leave codes out of chat. Desktop verification normally needs no typed code. No CLI login or MCP grant is required.
+3. For **Server + public check**, check the proposed public URL or TCP host and port. If no endpoint was supplied, enter one in the browser. Choose **Connect & monitor**. Once the server reports, down bad automatically creates a private uptime monitor or reuses a compatible active private check and links it to the server. This requires no further monitor approval. External notifications and public status updates stay separate.
 4. Check **Infrastructure** for a fresh sample, the link and a timestamped uptime result. A failed check means the endpoint needs attention. A pending result leaves uptime unknown.
 
-Already reporting? Open **Infrastructure → your server → Add uptime coverage**. Review the destination and choose **Add & link**. Keep the existing server. Review paused, public or ambiguous matching checks separately before changing anything.
+Already reporting? Device uptime is automatic. Open **Infrastructure → your server → Add uptime check** for a public service. Choose **Website uptime** or **Port uptime**. Confirm the endpoint and choose **Create monitor**, or **Link an existing monitor** after checking the ID and existing links. The outgoing IP alone cannot identify the service. A new check uses the server name. Rename it later in Monitors.
 
 If a reporter exists locally but the server is missing, check the original workspace and registration before any retry. Do not create another entry to diagnose a missing one.
 

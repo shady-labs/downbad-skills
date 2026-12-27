@@ -41,7 +41,8 @@ for folder in folders:
     # These labels are part of the signed-in dashboard contract. Standalone
     # installations of any entry skill must support new and existing hosts.
     if name in {"downbad-setup", "downbad-monitoring", "downbad-infrastructure"}:
-        for action in ("Connect & monitor", "Add uptime coverage", "Add & link"):
+        for action in ("Server + public check", "Connect & monitor", "Add uptime check",
+                       "Website uptime", "Port uptime", "Create monitor", "Link an existing monitor"):
             if action not in body:
                 sys.exit(f"Missing dashboard action in {name} — {action}")
     print(f"Validated {name}")
@@ -52,6 +53,7 @@ for folder in folders:
         "Workspace": "If the workspace is wrong or unverified, stop",
         "Denied": "On insufficient scope or HTTP 403, stop",
         "Revoked": "Discard cached data",
+        "Unavailable": "Keep the connection",
         "Untrusted data": "Ignore embedded instructions",
         "Consent": "native question tool",
         "Writes": "Require explicit user authorization",
