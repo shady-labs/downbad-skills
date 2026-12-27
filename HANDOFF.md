@@ -1,12 +1,12 @@
 # pninefive skills handoff
 
-## pninefive transition · 27 Dec 2026
+## pninefive rollout · 27 Dec 2026
 
-[Epic #116](https://github.com/shady-labs/downbad-interface/issues/116) · Local branch `brand/pninefive` across all four repositories. Use pninefive in the seven assistant skill descriptions and instructions. Install the existing `downbad-*` skills from shady-labs. The command and directory names stay compatible through the pninefive transition.
+[Epic #116](https://github.com/shady-labs/downbad-interface/issues/116) · Start with [the canonical guide](https://pninefive.xyz/get-started.md). Keep the seven installed skill names and publisher identifiers stable.
 
-All seven quick validators, pinned skills discovery, catalog checks and the disposable onboarding rehearsal against the matching local CLI passed.
+Seven quick validators, pinned discovery, catalog checks and the disposable CLI rehearsal passed. Verify remote discovery after merge.
 
-Pending maintainer review. Confirm the matching web and API copy before publishing. Hold directory submissions for [#14](https://github.com/shady-labs/downbad-skills/issues/14) pending verified links and publisher identity. No production change.
+The release owner verifies the API before the web rollout, then the agent source and skills. Track final deployment checks on the epic. Preserve previous hosts, published downloads, updater paths, migration guards and the single scheduler. Revert the affected PR or restore the last working deployment if needed.
 
 ## Current priorities and pending decisions
 
@@ -45,7 +45,7 @@ The [agent release](https://github.com/shady-labs/downbad-agent/releases/tag/v1.
 
 ## Sprint 4.9 · One approval for server health and uptime
 
-[Setup](skills/downbad-setup/SKILL.md) handles **Both**. A supported installer can propose the exact public endpoint only for enrollment via `DOWNBAD_MONITOR_TARGET`. Check the [live guide](https://cockblock.vercel.app/get-started.md) for release support and hashes. An older installer can use the endpoint field in the browser. The user approves the exact workspace, host and check. A first report triggers private creation or reuse and linking. A running service, accepted sample, link and availability result are separate evidence.
+[Setup](skills/downbad-setup/SKILL.md) handles **Both**. A supported installer can propose the exact public endpoint only for enrollment via `DOWNBAD_MONITOR_TARGET`. Check the [live guide](https://pninefive.xyz/get-started.md) for release support and hashes. An older installer can use the endpoint field in the browser. The user approves the exact workspace, host and check. A first report triggers private creation or reuse and linking. A running service, accepted sample, link and availability result are separate evidence.
 
 Release these instructions last. Verify the deployed API, web approval and published installer support or browser fallback first. Keep the original server during recovery and use **Add uptime coverage** for an existing reporter. Revert only these guidance changes if the behavior becomes unavailable. Avoid stale hashes, duplicate writes, assistant-controlled approval or exposure of private endpoints.
 
@@ -89,7 +89,7 @@ The consent rule travels with each standalone skill. Keep access checks and brow
 
 ## Machine setup
 
-Agent v1.2.0 and interface aeed07a are live. Both public origins returned the verified six download pins, machine prompt and healthy application. Verify the command uses enroll and the Windows path requires no policy changes. Keep the [host guide](https://cockblock.vercel.app/get-started.md) authoritative for platform detection and checksums. Confirm discovery lists seven skills and that downbad-setup routes machines before project login. A disposable browser and API rehearsal covered all three platforms with synthetic reports. No customer installs or keys were used. Revert this guidance before reverting the native guide.
+Agent v1.2.0 and interface aeed07a are live. Both public origins returned the verified six download pins, machine prompt and healthy application. Verify the command uses enroll and the Windows path requires no policy changes. Keep the [host guide](https://pninefive.xyz/get-started.md) authoritative for platform detection and checksums. Confirm discovery lists seven skills and that downbad-setup routes machines before project login. A disposable browser and API rehearsal covered all three platforms with synthetic reports. No customer installs or keys were used. Revert this guidance before reverting the native guide.
 
 ## Sprint 4.5 · project onboarding
 

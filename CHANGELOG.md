@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Start with [the canonical guide](https://pninefive.xyz/get-started.md). Keep the seven installed skill names and publisher identifiers stable.
+
 - Use pninefive in the seven assistant skill descriptions and instructions. [Epic #116](https://github.com/shady-labs/downbad-interface/issues/116).
 
 - Update all seven skills for current setup and linking, recipient decisions, publication review and assistant errors. Check the dashboard action labels during catalog validation.
