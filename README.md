@@ -1,5 +1,7 @@
 # pninefive skills
 
+Use the [pninefive setup guide](https://pninefive.xyz/get-started.md) for the current platform download and checksum. Existing CLI sessions and agent enrollments stay on their original trusted host. Keep using the installed skill IDs.
+
 Install the existing `downbad-*` skills from shady-labs. The command and directory names stay compatible through the pninefive transition. See [Epic #116](https://github.com/shady-labs/downbad-interface/issues/116) for rollout details.
 
 Start with [the canonical guide](https://pninefive.xyz/get-started.md). Keep the seven installed skill names and publisher identifiers stable.
