@@ -1,5 +1,11 @@
 # pninefive skills handoff
 
+## Distribution · 27 Dec 2026
+
+Use the [pninefive setup guide](https://pninefive.xyz/get-started.md) for the current platform download and checksum. Existing CLI sessions and agent enrollments stay on their original trusted host. Keep using the installed skill IDs.
+
+[Rebrand #116](https://github.com/shady-labs/downbad-interface/issues/116) settles the product name. Keep the existing publisher and skill IDs. Validate seven skills, rehearse onboarding and check remote discovery after merge. [Distribution #14](https://github.com/shady-labs/downbad-skills/issues/14) still owns publisher review and directory listings.
+
 ## pninefive rollout · 27 Dec 2026
 
 [Epic #116](https://github.com/shady-labs/downbad-interface/issues/116) · Start with [the canonical guide](https://pninefive.xyz/get-started.md). Keep the seven installed skill names and publisher identifiers stable.
