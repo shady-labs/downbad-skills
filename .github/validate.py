@@ -39,7 +39,8 @@ for folder in folders:
     if re.search(r"(?i)(?:overline-pilot|cockblock)(?:-api)?\.vercel\.app", body):
         sys.exit(f"Use the canonical guide for new instructions in {name}")
     if name == "downbad-setup":
-        for phrase in ("Which target?", "What coverage?", "host metrics, endpoint uptime or both",
+        for phrase in ("Review invite", "Never consume the link", "Confirm this PC",
+                       "No code should be copied to chat", "Which target?", "What coverage?", "host metrics, endpoint uptime or both",
                        "Skip installation for an existing reporter", "Windows needs Administrator",
                        "macOS a signed-in user", "Linux local Docker", "Docker inventory or private checks",
                        "https://pninefive.xyz/get-started.md", "https://pninefive.xyz/docs/account.md",

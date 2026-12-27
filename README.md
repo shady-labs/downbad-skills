@@ -1,5 +1,7 @@
 # pninefive skills
 
+**Invited to contribute a Delhi reading?** Open your private link on Windows x64. The [guided setup](skills/downbad-setup/SKILL.md#delhi-checks-and-community-probes) covers local verification, automatic pairing and withdrawal. The three-request quick test is optional.
+
 Use the [pninefive setup guide](https://pninefive.xyz/get-started.md) for the current platform download and checksum. Existing CLI sessions and agent enrollments stay on their original trusted host. Keep using the installed skill IDs.
 
 Use `shady-labs/downbad-skills` for both fresh installs and updates. [Check the seven skill IDs and upgrade paths](tests/continuity.md) before changing an installation locator.

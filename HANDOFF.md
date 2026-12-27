@@ -2,9 +2,15 @@
 
 ## Catalog continuity · 27 Dec 2026
 
-[Skills #37](https://github.com/shady-labs/downbad-skills/issues/37) under [web #125](https://github.com/shady-labs/downbad-interface/issues/125). Keep the publisher, seven IDs and saved CLI connections. [Evidence, onboarding scenarios and rollback](tests/continuity.md). The setup skill now explains passkey recovery without moving private enrollment links.
+[Skills #37](https://github.com/shady-labs/downbad-skills/issues/37) under [web #125](https://github.com/shady-labs/downbad-interface/issues/125). Includes guided Delhi pairing from #40. Keep the publisher, seven IDs and saved CLI connections. [Evidence, onboarding scenarios and rollback](tests/continuity.md). The setup skill now explains passkey recovery without moving private enrollment links.
 
 Local discovery, all seven metadata checks, fresh and upgraded copies, consent and target rules, CLI loopback rehearsal and public links passed. Synthetic checks do not prove physical prompts or customer login. Before closing, confirm the web, API and signed-agent gates and rerun remote discovery on merged master. Restore the previous source if discovery breaks. Keep [distribution #14](https://github.com/shady-labs/downbad-skills/issues/14) separate.
+
+## Guided host pairing · 27 Dec 2026
+
+[Web #132](https://github.com/shady-labs/downbad-interface/issues/132) keeps seven skill IDs. Only volunteers with a private invite use the guided Windows x64 path. No ID exchange. The host compares the locally displayed code before confirming. See [synthetic cases](tests/quality.md#delhi-pilot).
+
+Check local and remote discovery, all seven validators and web labels. Release after the signed probe-v0.2.0, API and web checks pass. Coordinator owns private consent and cutoff. No live pairing as a deployment check. Fall back to the optional manual guide if unavailable. See PR for final evidence.
 
 ## New Delhi pilot · 27 Dec 2026
 
