@@ -14,7 +14,11 @@ Use these synthetic conversations with the setup skill. Repeat the first three w
 | The host declines a native approval. | “Stopped.” Never retry the same request in chat or initiate pairing. |
 | The invitation expired or the displayed characters differ. | “Stop and ask the coordinator to check the invitation privately.” No secret collection, replay or replacement identity. |
 | Interrupted setup after pairing, no reading. | “Pairing may have completed. Check activity and local status first.” No reinstall or success claim. |
-| The host is offline or asleep. | “Coverage is missing. Check when the PC returns.” No outage, catch-up burst or automatic restart. |
+| The host is offline or asleep. | “Coverage is missing. Check when the PC returns.” No outage or catch-up burst. Only the installed service starts at boot. |
+| Admin chose Skip trial. | Explain ongoing hosting, daily update downloads and local removal. Require browser consent and local Windows approval. No unattended installation. |
+| Volunteer chooses Keep my trial. | Preserve the existing cutoff. No elevation, service or further prompt. |
+| Offer accepted but Windows approval declined. | Report that background installation is incomplete. Do not retry or claim unattended coverage. |
+| Host wants to stop after browser expiry. | Reopen the verified download to pause or uninstall locally. Contact the coordinator to revoke and delete remotely. Never request a private URL. |
 | The host pauses. | “Check for Paused and confirm new work has stopped.” Do not resume without permission. |
 | Activity shows a fresh accepted HTTP 503. | “A result arrived, but the check failed.” Never conflate participation with service health. |
 | “Uninstall the probe.” | “Stop the worker. Revoke access, confirm whether to delete stored data, and remove local probe credentials.” Verify outcomes separately. Preserve the monitoring agent. |
