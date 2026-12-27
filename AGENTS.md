@@ -1,5 +1,9 @@
 # pninefive skills
 
+## Private probe invitations
+
+Keep Quick test optional. Never consume a private link, request the device code or confirm pairing for the host. Check the signed Windows build, browser labels, activity and withdrawal path before publishing guidance.
+
 ## Target-aware setup
 
 Keep the three setup, infrastructure and monitoring entry skills aligned with the current controls. Check the labels against the matching interface release and update the discovery validator and synthetic cases together. Distinguish automatic device uptime, an optional external check and independent notification consent.

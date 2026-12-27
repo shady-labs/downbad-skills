@@ -1,5 +1,11 @@
 # pninefive skills handoff
 
+## Guided host pairing · 27 Dec 2026
+
+[Web #132](https://github.com/shady-labs/downbad-interface/issues/132) keeps seven skill IDs. Only volunteers with a private invite use the guided Windows x64 path. No ID exchange. The host compares the locally displayed code before confirming. See [synthetic cases](tests/quality.md#delhi-pilot).
+
+Check local and remote discovery, all seven validators and web labels. Release after the signed probe-v0.2.0, API and web checks pass. Coordinator owns private consent and cutoff. No live pairing as a deployment check. Fall back to the optional manual guide if unavailable. See PR for final evidence.
+
 ## New Delhi pilot · 27 Dec 2026
 
 [Skills #38](https://github.com/shady-labs/downbad-skills/issues/38) under [web #132](https://github.com/shady-labs/downbad-interface/issues/132) keeps seven skill IDs. Setup handles the invited path. Infrastructure and monitoring redirect volunteer requests before any workspace action. [Synthetic conversations](tests/quality.md#delhi-pilot) cover refusal, withdrawal and incomplete evidence.
