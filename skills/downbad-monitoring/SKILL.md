@@ -17,6 +17,8 @@ description: Create or reconcile pninefive HTTP and TCP monitors, change interva
 
 ## Workflow
 
+For “check from Delhi” or “host a probe”, clarify only if necessary. Ask which PC and connection the person controls and whether they mean a one-off test, volunteering or their own host metrics. For a one-off test, the [Delhi guide](https://pninefive.xyz/delhi) runs three manual requests to pninefive’s health endpoint. Volunteering is invite-only and requires a separate signed probe and the host’s browser approval. Follow the guide privately. If support or the release is missing, offer the manual test and stop. Keep invites and device details out of chat. Neither path requires MCP or dashboard enrollment. Continue below only for the user’s own monitoring.
+
 For email alerts, guide the user to the signed-in [Alerts](https://pninefive.xyz/app#alerts) dashboard only. No CLI, MCP or provider credentials are needed. **Connect & monitor** does not authorize notifications. Confirm the exact workspace, server or uptime monitor and events. Never expand one target to all or assume a link covers both. If email is unavailable, stop and leave webhooks unchanged.
 
 Only the user enters recipients. Get separate approval for verification sends, rule changes and tests. The recipient checks the workspace and masked address privately. Never request or open verification or stop links. Pending recipients must verify. Respect opt-outs and never remove one to retry.

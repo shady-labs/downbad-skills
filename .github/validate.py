@@ -8,7 +8,10 @@ import yaml
 catalog = Path("README.md").read_text()
 output = re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]", "", Path(sys.argv[1]).read_text())
 folders = sorted(p for p in Path("skills").iterdir() if p.is_dir())
-if not folders or not re.search(rf"Found {len(folders)} skills?\b", output):
+expected_ids = {"downbad-" + slug for slug in (
+    "incident", "infrastructure", "investigate", "monitoring", "reliability", "setup", "status-page",
+)}
+if {p.name for p in folders} != expected_ids or not re.search(rf"Found {len(folders)} skills?\b", output):
     sys.exit("Unexpected skills discovery count")
 
 for folder in folders:
@@ -41,6 +44,14 @@ for folder in folders:
     # These labels are part of the signed-in dashboard contract. Standalone
     # installations of any entry skill must support new and existing hosts.
     if name in {"downbad-setup", "downbad-monitoring", "downbad-infrastructure"}:
+        # Community links must remain public, credential-free, and separate
+        # from signed-in machine enrollment in every standalone entry skill.
+        routes = re.findall(r"\]\((https://[^)]+/delhi[^)]*)\)", body)
+        allowed = ["https://pninefive.xyz/delhi"]
+        if name == "downbad-setup":
+            allowed.append("https://pninefive.xyz/delhi/pilot")
+        if routes != allowed:
+            sys.exit(f"Unexpected Delhi routes in {name}")
         for action in ("Server + public check", "Connect & monitor", "Add uptime check",
                        "Website uptime", "Port uptime", "Create monitor", "Link an existing monitor"):
             if action not in body:

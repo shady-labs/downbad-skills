@@ -1,6 +1,6 @@
 ---
 name: downbad-setup
-description: Set up pninefive for a local computer, remote server, cloud VM, website or project. Combine host metrics with a linked uptime check in one browser approval. Also covers dashboard email alerts, agent updates, assistant access and standalone status pages.
+description: Set up pninefive for a local computer, remote server, cloud VM, website or project. Combine host metrics with a linked uptime check in one browser approval. Also covers a New Delhi timing test, the invite-only community probe, dashboard email alerts, agent updates, assistant access and standalone status pages.
 ---
 
 # Set up pninefive
@@ -18,6 +18,22 @@ description: Set up pninefive for a local computer, remote server, cloud VM, web
 ## Workflow
 
 Choose the requested goal. If unclear, ask which outcome the user wants. Dashboard-only flows need the user's signed-in workspace and permission for that action. Do not add a CLI key, MCP grant or machine install implicitly.
+
+### Delhi checks and community probes
+
+If the request is ambiguous, ask once, “Which computer and connection can you authorize, and do you want one timing test, to volunteer that PC, or to monitor its health?” Resolve only missing details. Never use the assistant’s own network as the volunteer’s location.
+
+- **“Check from Delhi once.”** Use [Quick test](https://pninefive.xyz/delhi) on the permitted PC. One matching command makes three HTTPS GET requests to `https://pninefive.xyz/health` and exits. The service sees the public IP. Paste the three result lines locally. Share a redacted summary privately only with permission. No installation or enrollment.
+- **“Monitor CPU on my Delhi PC.”** Continue with ordinary host setup below. Never volunteer a reporting host automatically.
+- **“Volunteer my connection.”** Require an enabled pilot and the coordinator’s prior approval for this Windows x64 PC. The device-specific invitation comes after offline initialization. Check the signed `probe-v0.1.0` release in [the official project](https://github.com/shady-labs/downbad-agent/releases). A listed release alone never opens the pilot. No MCP, workspace login, monitoring agent or public signup is required. If unavailable or inconsistent, explain the gap, offer Quick test and stop. Never invent a download, invitation or listing. Keep codes, keys, credential links, IPs and raw logs out of chat.
+
+For an eligible volunteer only, stop after the following workflow.
+
+1. Confirm control of the computer and connection. Agree on hours, a data limit and a stop time within 24 hours. Explain one fixed health request at most every five minutes, up to 288 per day, plus coordination traffic. The provider sees the IP. The pilot stores device and job identifiers, timestamps, consent, state, status, timings and coarse errors. Review retention, backups and withdrawal privately. No public credit by default.
+2. Apply **Consent** above before downloading or initializing anything and again before starting checks. Verify the release signature, publisher and matching checksums before use. No elevation or ports. The host runs `pninefive-probe init` offline and shares only the public device ID privately with the coordinator.
+3. The host alone enters the 15-minute single-use invitation at [the pilot page](https://pninefive.xyz/delhi/pilot), chooses **Review invite**, checks the terms and enters that same public ID before **Approve pairing** or **Decline**. Never inspect or complete the form. Stop on refusal, expiry, reuse or mismatch. The coordinator can issue a fresh invitation after review.
+4. After approval, run `pninefive-probe run` in the foreground. Require a fresh accepted result for this device in activity before reporting success. Pairing, a running process or sample data alone proves nothing about delivery. Distinguish an accepted failure from HTTP 200. On interruption or offline status, check existing activity and local status before retrying. Missing coverage says nothing about service availability.
+5. Use **Pause**, **Save hours** (India time) or **Resume** at the host’s request. Local `pninefive-probe pause` stops the foreground worker. Local `resume` only clears the pause marker. Use `run` again only with consent. Stop the worker at the agreed time. To withdraw, the host can **Revoke** access and separately choose **Delete data**. Remove local probe credentials with `pninefive-probe remove` after stopping. Confirm each requested outcome separately. Leave ordinary monitoring untouched.
 
 ### Find the target and goal
 
