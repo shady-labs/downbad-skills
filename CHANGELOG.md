@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Clarify Windows browser consent and verification. Explain when interface data can support a utilization estimate.
+
 - Teach setup, infrastructure and monitoring assistants to distinguish trials, ongoing invitations, service controls and signed worker updates.
 
 - Keep all seven existing skill IDs. Test fresh and upgraded copies and guide returning users to the old passkey option without sharing a code.
