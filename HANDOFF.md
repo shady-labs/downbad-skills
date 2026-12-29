@@ -1,5 +1,9 @@
 # pninefive skills handoff
 
+## Monitoring polish · 29 Dec 2026 UTC
+
+[Windows setup #63](https://github.com/shady-labs/downbad-interface/issues/63) and [Infrastructure #44](https://github.com/shady-labs/downbad-interface/issues/44) use the existing seven skills. Only the dashboard shows optional adapter slots. Keep browser access user-led, including on older hosts. Release owner verifies discovery after merge and records the interactive Windows handoff separately. See the PR for fixture results. No change to installation IDs, scopes or MCP tools.
+
 ## Trial and ongoing invitations · 27 Dec 2026
 
 [Web #132](https://github.com/shady-labs/downbad-interface/issues/132) keeps the 24-hour trial default. The admin offers ongoing hosting at invitation or during an active trial. The host alone approves it and the Windows service. Check the signed probe-v0.3.0 and the [synthetic conversations](tests/quality.md#delhi-pilot). Keep onboarding limited to seven published skills.

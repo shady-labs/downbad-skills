@@ -1,5 +1,7 @@
 # pninefive skills
 
+**Monitoring a Windows PC?** [Choose the host](skills/downbad-setup/SKILL.md#enroll-a-new-host) and keep the browser handoff with its owner. For a delayed report or high traffic, [check the last reading](skills/downbad-infrastructure/SKILL.md#network-readings) before proposing any change.
+
 **Windows volunteers** · A 24-hour trial runs in the foreground. **Skip trial** offers ongoing hosting immediately. An existing volunteer can also accept or decline a later offer. The browser and Windows approvals belong to the volunteer.
 
 **Invited to contribute a Delhi reading?** Open your private link on Windows x64. The [guided setup](skills/downbad-setup/SKILL.md#delhi-checks-and-community-probes) covers local verification, automatic pairing and withdrawal. The three-request quick test is optional.

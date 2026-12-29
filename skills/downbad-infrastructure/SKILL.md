@@ -44,6 +44,12 @@ Use `list_servers` with servers:read and match the host by ID in the correct wor
 3. Compare `list_containers` and `list_private_checks` against the host sample time. Missing Docker permissions can hide every container. A private failure from one agent says nothing about reachability from other networks.
 4. Give the affected host, timestamps, observed values and next diagnostic step. Distinguish high throughput from saturation unless link capacity is known. Keep remediation such as restarts, token rotation and Docker access changes separate from inspection.
 
+### Network readings
+
+For “Is my network saturated?”, start with the last accepted report. A service restart or an updater heartbeat alone cannot confirm recovery. Ask the owner to read **Network interfaces** in Infrastructure only if needed. Slots are optional and dashboard-only. Never request adapter names, addresses, config files or browser access for this check.
+
+Compare each fresh direction in bits per second to the configured capacity of that slot. For example, 80 Mbps received and 60 Mbps sent on a 100 Mbps link mean 80% in and 60% out. Never add them to infer saturation. With unknown capacity, report throughput only. A reset, stale or missing sample has no current rate. Wait for a fresh valid sample before comparing. Do not infer a bottleneck from a single reading or a peak-scaled chart.
+
 ### Agent update status
 
 Use **Infrastructure → existing server → Agent updates** for the requested machine. The CLI and MCP inventory do not expose the update policy. Never infer browser permission from an existing login. If no authorized view is available, ask the operator for the displayed version, last report and update state only.
