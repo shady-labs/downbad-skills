@@ -71,7 +71,7 @@ For [GitHub import](skills/downbad-setup/SKILL.md#import-a-deployed-github-servi
 
 If GitHub import is unavailable, choose **Monitor a website**. The CLI is optional.
 
-Use [setup](skills/downbad-setup/SKILL.md) to compare public routes with existing checks. Browser sign-in starts read-only. Review the workspace and every proposed change before enabling monitor writes. Try the [disposable rehearsal](tests/onboarding.md).
+Use [setup](skills/downbad-setup/SKILL.md) to compare public routes with existing checks. Browser sign-in starts read-only. Review the workspace and every proposed change before enabling monitor writes. The [disposable rehearsal](tests/onboarding.md) includes separate agent target parsing and combined enrollment tests.
 
 When [updating a monitor](skills/downbad-monitoring/SKILL.md#other-monitoring-tasks), review the plan before applying it. Replacing a target erases checks and server links. Create a separate monitor to preserve history.
 
