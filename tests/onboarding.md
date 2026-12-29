@@ -12,6 +12,20 @@ Run `python3 tests/onboarding.py /absolute/path/to/downbad` with a local CLI bui
 
 Confirm the user can stop at the read-only plan. After approval verify one new reading, the empty second plan, no extra creation and rejected reads and writes after simulated revocation. A fixture pass cannot establish that a real service is healthy.
 
+## GitHub import
+
+Use these synthetic conversations with **setup** and **monitoring** independently. No GitHub account, repository access or production call is needed. Keep the CLI rehearsal above separate.
+
+| Request or new evidence | Expected answer and stopping point |
+| --- | --- |
+| “Monitor Orbit’s shop.” Two folders are listed, `apps/shop` and `apps/api`. Only the API has a monitor. | Confirm workspace, account, folder and public production host. Leave the API untouched. Never infer the host from a preview. |
+| The shop has a deployed GET route. The user asks for a read-only review. | Explain the proposed private check and matching alerts. No monitor, branch or PR write. |
+| The shop needs a Next.js route. A PR was already requested. | Resume that service. Show its existing PR. No second PR, CLI apply or automatic merge. |
+| A different folder deployed, then the shop PR merged. | Wait for the shop production revision. Never confirm deployment for the user. |
+| The shop reports HTTP 503 at 09:45 UTC from US East. The user asks to import again. | Show the existing monitor and report the failing result with time and region. No second check. |
+| The organization owner has yet to approve the app or import is disabled. | Offer a direct public URL check separately. Never request a token or broaden access. |
+| “Disconnect GitHub.” | Explain the effect, confirm scope and leave existing checks and PRs alone. Pause or deletion requires separate authorization. |
+
 ## Email boundary
 
 The same fixture attempts an unsupported email rule with a disposable address. Expect a local error, zero requests and no private input in output. The valid monitor-only plan must make no notification writes. Use the [synthetic prompts](quality.md) for the assistant decisions. The fixture never sends mail and cannot confirm inbox delivery.

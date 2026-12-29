@@ -1,5 +1,9 @@
 # pninefive skills
 
+## GitHub import
+
+Keep the [dashboard pilot](https://github.com/shady-labs/downbad-interface/issues/122) optional. Check setup and monitoring as standalone skills against the deployed labels. Rehearse two service folders and a repeat using [disposable cases](tests/onboarding.md#github-import). Leave account authorization, PR approval and deployment confirmation to the user. No implicit agent, assistant or CLI setup.
+
 ## Private probe invitations
 
 Keep Quick test optional. Keep the default 24-hour trial distinct from ongoing invitations, voluntary promotion and Windows service approval. Test both refusal and local uninstall. Never consume a private link, request the device code or confirm pairing for the host. Check the signed Windows build, browser labels, activity and withdrawal path before publishing guidance.

@@ -23,6 +23,7 @@ On PRs to master, **Check handoff and docs (advisory)** warns in the Checks tab 
 | Monitor a local computer, remote server or cloud VM | The monitoring agent sends private host metrics. After browser approval it runs independently of the assistant. |
 | Monitor a server and its website together | Choose **Server + public check**. Review one public endpoint and approve **Connect & monitor**. The check and its link stay private. |
 | Ask questions about my infrastructure | [Integrations → Assistants](https://pninefive.xyz/app#developers?mcp) connects an assistant to one workspace with separate permission. |
+| Import a deployed GitHub service | Where enabled, choose [Import from GitHub](https://pninefive.xyz/app#monitors?github) under Add monitoring. Select a service and confirm its public production URL. |
 | Monitor a website | [Monitors](https://pninefive.xyz/app#monitors) → New monitor. Check the first result before setting up alerts. |
 | Get email alerts | [Alerts](https://pninefive.xyz/app#alerts) → Create alert → Email. Choose the server or monitor to watch and verify the recipient privately. |
 | Share service status | [Status pages](https://pninefive.xyz/app#status) → Add service. Review the audience before publishing. No monitor required. |
@@ -85,6 +86,10 @@ Already connected? Open [Infrastructure](https://pninefive.xyz/app#infrastructur
 Turn off **Automatic updates** to keep checks and install manually. A manual apply can run outside your UTC window. After an upgrade, verify the expected version on a fresh report. Ask the [infrastructure skill](skills/downbad-infrastructure/SKILL.md) for help interpreting failures. Installing a skill does not install or update the agent.
 
 ## First project
+
+For the [GitHub pilot](skills/downbad-setup/SKILL.md#import-a-deployed-github-service), each teammate connects their own GitHub identity. Check one service at a time. Reuse a deployed route or review a proposed Next.js health route. Wait for deployment and the first reading. On return, resume the service or open its existing monitor. Disconnect leaves monitors and open PRs in place. [Practice the handoff](tests/onboarding.md#github-import).
+
+If GitHub import is unavailable, choose **Monitor a website**. The CLI workflow below is optional.
 
 Use [setup](skills/downbad-setup/SKILL.md) to compare public routes with existing checks. Browser sign-in starts read-only. Review the workspace and every proposed change before enabling monitor writes. Try the [disposable rehearsal](tests/onboarding.md).
 

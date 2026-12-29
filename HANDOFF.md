@@ -1,5 +1,11 @@
 # pninefive skills handoff
 
+## GitHub import pilot · 29 Dec 2026 UTC
+
+[Interface #122](https://github.com/shady-labs/downbad-interface/issues/122) adds optional dashboard guidance to the existing catalog. Release owner checks the compatible API and web release before publishing, then verifies remote discovery of all seven IDs. The [rehearsal](tests/onboarding.md#github-import) covers repeat imports, approval boundaries and manual fallback. Catalog validation and CLI fixtures cannot prove a live GitHub installation or deployment.
+
+Keep the manual URL path while the pilot is disabled. Revert the guidance if labels drift. Leave open customer PRs and running checks untouched. Track live pilot evidence on #122.
+
 ## Monitoring polish · 29 Dec 2026 UTC
 
 [Windows setup #63](https://github.com/shady-labs/downbad-interface/issues/63) and [Infrastructure #44](https://github.com/shady-labs/downbad-interface/issues/44) use the existing seven skills. Only the dashboard shows optional adapter slots. Keep browser access user-led, including on older hosts. Release owner verifies discovery after merge and records the interactive Windows handoff separately. See the PR for fixture results. No change to installation IDs, scopes or MCP tools.
