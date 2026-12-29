@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Choose the monitoring target before looking at a device. Keep the volunteer workflow separate and wait for a timestamped reading.
+
 - Guide GitHub service imports from the dashboard where enabled. Resume an existing setup or check its first production reading without installing a host agent.
 
 - Clarify Windows browser consent and verification. Explain when interface data can support a utilization estimate.
