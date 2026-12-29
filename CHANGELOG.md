@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Shorten all seven installed workflows. Keep consent and access checks in each skill. Separate linking a reporting host, importing a service, setting up email and volunteering a Delhi probe.
+
 - Follow the enrollment test into the agent’s target package and check both results.
 
 - Explain target replacement risks and rehearse refusal before a write. Run setup order checks with catalog validation and keep discovery, installation and CLI checks distinct.
