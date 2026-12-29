@@ -1,6 +1,6 @@
 # Disposable onboarding rehearsal
 
-Run `python3 tests/onboarding.py /absolute/path/to/downbad` with a local CLI build. The server binds to loopback. The fixture contains no real service, key or callback. The exercise starts with a reviewed plan to test the CLI boundary. Review the reasoning below separately when changing the skill.
+Run the [CLI rehearsal](../README.md#full-checks) with a local build. The server binds to loopback. The fixture contains no real service, key or callback. The exercise starts with a reviewed plan to test the CLI boundary. Review the reasoning below separately when changing the skill.
 
 | Synthetic route evidence | Expected decision |
 | --- | --- |
@@ -11,6 +11,10 @@ Run `python3 tests/onboarding.py /absolute/path/to/downbad` with a local CLI bui
 | POST endpoint or route requiring a query credential | Skip. No safe public read established. |
 
 Confirm the user can stop at the read-only plan. After approval verify one new reading, the empty second plan, no extra creation and rejected reads and writes after simulated revocation. A fixture pass cannot establish that a real service is healthy.
+
+## Target replacement
+
+The fixture pins the existing Homepage ID and proposes a different target without `replace_from`. The plan must warn about losing checks and server links. Even with write access, apply must refuse before sending a write. Only the subsequent approved creation may add a monitor. A repeated apply must make no write request.
 
 ## GitHub import
 
@@ -36,6 +40,6 @@ Exercise **Server only** and **Server + public check** independently. Verify tha
 
 Use the [synthetic cases](quality.md) for setup decisions. The CLI exercise above tests project changes. It cannot approve a machine or establish that a link exists.
 
-1. In a matching agent checkout run `go test ./cmd/downbad-agent -run 'TestEnrollmentTarget|TestCombinedEnrollment'` for endpoint validation and the disposable receiver. Leave the endpoint out of any stored service environment. No real installer is needed.
+1. In a matching agent checkout run `go test -v -count=1 -run '^Test(EnrollmentTarget|CombinedEnrollment)$' ./internal/monitortarget ./cmd/downbad-agent` and confirm both named tests pass. These cover endpoint validation and the disposable receiver. Leave the endpoint out of any stored service environment. No real installer is needed.
 2. With the matching API, web checkout and disposable database, use the web enrollment rehearsal to verify one browser approval. Check that the first report gates the new link and that a compatible second request leaves one monitor. Deny a request and check for absence of new records. Submit a different target and check that the original selection cannot authorize it.
 3. Test host-only enrollment and older installers separately. Keep endpoint-only setup independent of the host agent. Test interrupted reporting and a failed check separately. Confirm the same server and link after a reload. Never use production accounts, hosts or real enrollment artifacts as fixtures.

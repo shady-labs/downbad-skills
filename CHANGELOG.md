@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Follow the enrollment test into the agent’s target package and check both results.
+
+- Explain target replacement risks and rehearse refusal before a write. Run setup order checks with catalog validation and keep discovery, installation and CLI checks distinct.
+
 - Choose the monitoring target before looking at a device. Keep the volunteer workflow separate and wait for a timestamped reading.
 
 - Guide GitHub service imports from the dashboard where enabled. Resume an existing setup or check its first production reading without installing a host agent.
