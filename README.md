@@ -98,6 +98,8 @@ py="$tools/env/bin/python"
 "$py" -m pip install PyYAML==6.0.5
 ```
 
+Each installed skill carries its own access and consent rules. Review a changed flow in isolation and compare the matching sections in setup, infrastructure and monitoring. Use [access scenarios](tests/access.md) to check refusals and [quality scenarios](tests/quality.md) for task selection.
+
 ### Fast checks
 
 ```sh
