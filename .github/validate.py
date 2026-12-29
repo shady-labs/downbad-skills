@@ -64,6 +64,14 @@ for folder in folders:
                        "Website uptime", "Port uptime", "Create monitor", "Link an existing monitor"):
             if action not in body:
                 sys.exit(f"Missing dashboard action in {name} — {action}")
+    if name in {"downbad-setup", "downbad-monitoring"}:
+        # Both skills ship independently. Keep the user on the dashboard and
+        # offer a manual route when the pilot is disabled.
+        controls = ("[Import from GitHub](https://pninefive.xyz/app#monitors?github)",
+                    "Monitor a website", "Resume setup", "View monitor", "Disconnect GitHub")
+        for control in controls:
+            if control not in body:
+                sys.exit(f"Missing GitHub import control in {name} — {control}")
     print(f"Validated {name}")
 
     # Check each independently installable skill, even when the rest are absent.

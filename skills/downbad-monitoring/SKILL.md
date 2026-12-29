@@ -1,6 +1,6 @@
 ---
 name: downbad-monitoring
-description: Create or reconcile pninefive HTTP and TCP monitors, change intervals or visibility, set up uptime email alerts in the dashboard, and review downbad.yaml plans for an existing workspace.
+description: Create or reconcile pninefive HTTP and TCP monitors, guide dashboard imports from GitHub, change intervals or visibility, set up uptime email alerts in the dashboard, and review downbad.yaml plans for an existing workspace.
 ---
 
 # Manage pninefive monitors
@@ -16,6 +16,15 @@ description: Create or reconcile pninefive HTTP and TCP monitors, change interva
 - **Consent** — For a requested action that needs consent, show the exact action, host or workspace, impact and visibility without secrets. Use the client's native question tool when available (Codex request_user_input, Claude Code AskUserQuestion, Gemini CLI ask_user or equivalent). Offer Approve and Decline and wait for an explicit choice. Only if no interactive tool is available, ask in chat and wait for an explicit yes. On decline, dismissal, timeout, tool failure or unclear input, stop. Never retry a declined prompt in chat. Reconfirm if the scope changes. Skip extra prompts for authorized reads and previews. Client consent never replaces OS permissions, access scopes or user-only browser approval. Separate installation, browser control, access grants, change proposals, alerts and public posts. Only the user may approve a pending proposal in pninefive.
 
 ## Workflow
+
+### Import a deployed GitHub service
+
+1. Confirm the signed-in workspace in **Add monitoring → [Import from GitHub](https://pninefive.xyz/app#monitors?github)**. The user authorizes their own GitHub account and selects only the needed repositories. Keep tokens, callback URLs and source out of chat. No CLI, MCP or host agent required. If unavailable, offer **Monitor a website** for an approved public URL.
+2. Match the repository, service folder and production URL. Never infer a host from a repo name, accept a preview or run repository code. For a worker suggest a heartbeat. Route private services to [private checks](https://pninefive.xyz/docs#private).
+3. On a repeat, use **View monitor** or **Resume setup** for that service. Leave other folders untouched. Review existing coverage, interval, visibility and matching alerts. For a detected route confirm it serves a safe GET. For a new Next.js route let the user review the exact diff and authorize a setup PR separately. It tests basic availability only. Never merge the customer's PR.
+4. After merge, wait for the reviewed revision to reach production. Only the user confirms manual deployment evidence. Stop on drift or revoked access. Verify the first result, time and location. A failed check still counts as a reading. Never repeat via CLI. **Disconnect GitHub** leaves existing monitors and PRs intact. Stop here.
+
+### Other monitoring tasks
 
 For “check from Delhi” or “host a probe”, clarify only if necessary. Ask which PC and connection the person controls and whether they mean a one-off test, volunteering or their own host metrics. For a one-off test, the [Delhi guide](https://pninefive.xyz/delhi) runs three manual requests to pninefive’s health endpoint. Volunteering is invite-only and requires a separate signed probe and the host’s browser approval. The quick test is optional. Open the private link first on Windows x64, verify the signed download, then match the eight characters on that PC. The host confirms in the browser. No device ID exchange. The default 24-hour trial runs in the foreground. Skip trial and later offers require express host consent for ongoing hosting. Only the host approves the Windows service and its signed updates. Check service status separately and explain local removal. Require a fresh reading before reporting success. If support or the release is missing, offer the manual test and stop. Keep invites and device details out of chat. Neither path requires MCP or dashboard enrollment. Continue below only for the user’s own monitoring.
 

@@ -25,6 +25,8 @@ Only the user enters recipients. Get separate approval for verification sends, r
 
 For duplicate names, match the source by endpoint, region and ID. Check existing rules first. A replacement can briefly send alongside its original. Test only from the saved row after approval. Distinguish queued, accepted by provider and confirmed inbox receipt. For an email-only request, stop here.
 
+A GitHub import checks a public endpoint only. For a missing check, return to **Add monitoring → Import from GitHub** and review the selected service. Never enroll a machine to complete a repository import.
+
 If the user sees only a monitor, confirm which service and host were intended. An endpoint result proves only a check took place. Match the cloud account or project, region, instance ID, authorized remote session, workspace and agent before proposing a change. A local service on the wrong computer is a separate installation. Never remove it, rerun enrollment or move it without a reviewed recovery plan.
 
 For host health and uptime together, use **Server + public check** in the [setup guide](https://pninefive.xyz/get-started.md). Confirm the exact user-controlled public endpoint. The user chooses **Connect & monitor** in the browser. After the first report, pninefive creates or reuses a compatible private monitor and links it automatically. No extra monitor approval, CLI write or MCP grant is required.

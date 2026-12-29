@@ -1,6 +1,6 @@
 ---
 name: downbad-setup
-description: Set up pninefive for a local computer, remote server, cloud VM, website or project. Combine host metrics with a linked uptime check in one browser approval. Also covers a New Delhi timing test, the invite-only community probe, dashboard email alerts, agent updates, assistant access and standalone status pages.
+description: Set up pninefive for a local computer, remote server, cloud VM, website or deployed GitHub service. Combine host metrics with a linked uptime check in one browser approval. Also covers a New Delhi timing test, the invite-only community probe, dashboard email alerts, agent updates, assistant access and standalone status pages.
 ---
 
 # Set up pninefive
@@ -124,7 +124,14 @@ Example request — “Monitor this PC only.” Confirm the service and first re
 
 The monitoring agent sends measurements. It grants no assistant access. Check for an authorized read connection to the intended workspace first. If missing, offer [Integrations → Assistants](https://pninefive.xyz/app#developers?mcp). Let the user choose a client and authorize it separately. Choose **Local CLI** for an installed CLI or **Hosted HTTP** for a supported direct connection. Use the minimum read scopes. Verify an actual tool call against the intended workspace. Seeing available tools alone cannot confirm which client made a call. A skill provides instructions only. Never infer authorization from the browser being signed in or silently switch to browser automation. Verify the workspace with an allowed read, for example list_servers with servers:read. If unavailable, inspect the connection and its scopes in Integrations → Connections. If denied, stop.
 
-### Monitor a project
+### Import a deployed GitHub service
+
+1. Confirm the signed-in workspace in **Add monitoring → [Import from GitHub](https://pninefive.xyz/app#monitors?github)**. The user authorizes their own GitHub account and selects only the needed repositories. Keep tokens, callback URLs and source out of chat. No CLI, MCP or host agent required. If unavailable, offer **Monitor a website** for an approved public URL.
+2. Match the repository, service folder and production URL. Never infer a host from a repo name, accept a preview or run repository code. For a worker suggest a heartbeat. Route private services to [private checks](https://pninefive.xyz/docs#private).
+3. On a repeat, use **View monitor** or **Resume setup** for that service. Leave other folders untouched. Review existing coverage, interval, visibility and matching alerts. For a detected route confirm it serves a safe GET. For a new Next.js route let the user review the exact diff and authorize a setup PR separately. It tests basic availability only. Never merge the customer's PR.
+4. After merge, wait for the reviewed revision to reach production. Only the user confirms manual deployment evidence. Stop on drift or revoked access. Verify the first result, time and location. A failed check still counts as a reading. Never repeat via CLI. **Disconnect GitHub** leaves existing monitors and PRs intact. Stop here.
+
+### Monitor a project with the CLI
 
 1. **Connect privately.** Use [Integrations → API & CLI](https://pninefive.xyz/app#developers?cli) for the verified installer or build the reviewed CLI from source. Run `downbad version`, `downbad health`, then `downbad login` in the user's own terminal. Have them enter the short-lived code only on the trusted browser page and check client, workspace, scopes and expiry. For read-only MCP use `downbad login --mcp` and configure the client to run `downbad mcp`. Never collect a code or token. Stop on denial. Check `downbad status --json` before using workspace data.
 2. **Discover without probing.** Inspect reviewed route declarations and public deployment metadata. Never execute repository scripts, read .env files or copy credentials, private destinations or query strings. Identify stable production origins with cheap unauthenticated GET routes. Exclude preview branches, redirects, dynamic paths and mutations. Flag private services by approved alias only for separate host enrollment. If ownership, public visibility or response cost is uncertain, ask before adding a target.
