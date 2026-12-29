@@ -60,6 +60,10 @@ monitors:
     interval: 120s
 ```
 
-Use exactly one of `url` and `tcp`. TCP tests reachability only. Keep query strings, credentials and private destinations out. For self-serve workspaces use at least 120s. Pin the existing `id` to update a monitor. A new name without an ID can create a duplicate. Omitting an entry never deletes it. Leave publication unchanged unless requested.
+Use exactly one of `url` and `tcp`. TCP tests reachability only. Keep query strings, credentials and private destinations out. For self-serve workspaces use at least 120s.
 
-Run `downbad validate`, then `downbad plan --json`. Review target changes and public visibility. For an authorized change, apply once with `downbad apply --yes` and monitors:write. Verify the next plan and an actual fresh reading. If a request times out, inspect workspace state before retrying.
+Pin the existing `id` to update a monitor. A new name without an ID can create a duplicate. Omitting an entry never deletes it. Leave publication unchanged unless requested.
+
+Run `downbad validate`, then `downbad plan --json`. Review public visibility. **Replacing a target erases its checks and server links.** Offer a separate monitor to keep history. Stop during an automatic incident. For replacement, get explicit approval for that loss and set `replace_from` to the exact current target. Never put a secret in the file. If the target changed since review, stop and plan again.
+
+For an authorized change, apply once with `downbad apply --yes` and monitors:write. Verify the next plan and an actual fresh reading. If a request times out, inspect workspace state before retrying.

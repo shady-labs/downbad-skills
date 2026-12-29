@@ -14,18 +14,7 @@ On 27 Dec 2026 we checked fresh installation and replacement of the last pre-bra
 
 ## Repeat the tests
 
-Use a full checkout, Node and the pinned `skills@1.12.2` CLI from CI. With PyYAML installed, run these from the repository root. Use disposable folders only. The compatibility test creates and removes its own two project roots, including local copies from commit `35a477c`.
-
-```sh
-tools=$(mktemp -d)
-npm install --prefix "$tools" --ignore-scripts --no-audit --no-fund skills@1.12.2
-cli="$tools/node_modules/skills/bin/cli.mjs"
-node "$cli" add . --list > "$tools/discovery"
-python3 .github/validate.py "$tools/discovery"
-python3 tests/compatibility.py "$cli"
-```
-
-The validator checks all seven descriptions, catalog links, access rules and target choices. The installation test requires exactly seven current files with no duplicates. After merge repeat discovery with `npx --yes skills@1.12.2 add shady-labs/downbad-skills --list`. Run the [CLI rehearsal](onboarding.md) for synthetic reads, writes, duplicate prevention and revoked access.
+Follow [Full checks](../README.md#full-checks). The compatibility rehearsal creates and removes both projects and checks every installed file against its source. It fails on stale, linked, duplicate or missing files. Verify all seven IDs on the published catalog after merge.
 
 ## Onboarding scenarios
 

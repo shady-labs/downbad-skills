@@ -1,6 +1,6 @@
 # Disposable onboarding rehearsal
 
-Run `python3 tests/onboarding.py /absolute/path/to/downbad` with a local CLI build. The server binds to loopback. The fixture contains no real service, key or callback. The exercise starts with a reviewed plan to test the CLI boundary. Review the reasoning below separately when changing the skill.
+Run the [CLI rehearsal](../README.md#full-checks) with a local build. The server binds to loopback. The fixture contains no real service, key or callback. The exercise starts with a reviewed plan to test the CLI boundary. Review the reasoning below separately when changing the skill.
 
 | Synthetic route evidence | Expected decision |
 | --- | --- |
@@ -11,6 +11,10 @@ Run `python3 tests/onboarding.py /absolute/path/to/downbad` with a local CLI bui
 | POST endpoint or route requiring a query credential | Skip. No safe public read established. |
 
 Confirm the user can stop at the read-only plan. After approval verify one new reading, the empty second plan, no extra creation and rejected reads and writes after simulated revocation. A fixture pass cannot establish that a real service is healthy.
+
+## Target replacement
+
+The fixture pins the existing Homepage ID and proposes a different target without `replace_from`. The plan must warn about losing checks and server links. Even with write access, apply must refuse before sending a write. Only the subsequent approved creation may add a monitor. A repeated apply must make no write request.
 
 ## GitHub import
 

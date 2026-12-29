@@ -12,9 +12,17 @@ from pathlib import Path
 
 binary = Path(sys.argv[1]).resolve()
 token = "dbk_" + secrets.token_urlsafe(32)
-items = [{"name": "Homepage", "target": "https://www.example.org/", "type": "http"}]
+homepage = "11111111-2222-4333-8444-555555555555"
+items = [{"id": homepage, "freshness": "fresh",
+          "name": "Homepage", "target": "https://www.example.org/", "type": "http"}]
 access = "read"
 requests = []
+create = [("POST", "/v1/monitors")]
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -36,19 +44,22 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(404, {})
         if self.command == "GET":
             return self.reply(200, {"items": items})
+        if self.command != "POST":
+            return self.reply(405, {})
         if access != "approved":
             return self.reply(403, {})
         monitor = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        assert monitor["target"] == "https://api.example.org/health"
+        if monitor.get("target") != "https://api.example.org/health" or monitor.get("published") is not False:
+            return self.reply(400, {})
         items.append(dict(monitor, status="up", checkedAt=time.time_ns() // 1000000))
         self.reply(201, items[-1])
 
-    do_GET = do_POST = handle_api
+    do_GET = do_POST = do_PATCH = do_PUT = do_DELETE = handle_api
 
 
 with HTTPServer(("127.0.0.1", 0), Handler) as server, tempfile.TemporaryDirectory() as d:
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    env = dict(os.environ, DOWNBAD_TOKEN=token, DOWNBAD_URL=f"http://127.0.0.1:{server.server_port}")
+    env = dict(PATH=os.environ["PATH"], HOME=d, XDG_CONFIG_HOME=d, DOWNBAD_TOKEN=token, DOWNBAD_URL=f"http://127.0.0.1:{server.server_port}")
     config = Path(d, "downbad.yaml")
     config.write_text("""version: 1
 workspace: example
@@ -59,48 +70,57 @@ monitors:
     interval: 120s
 """)
 
-    def run(*args, denied=None):
+    recipient = "oncall@example.invalid"
+
+    def run(*args, denied=None, writes=(), local=False):
+        before = len(requests)
         p = subprocess.run([binary, *args, "--json"], cwd=d, env=env,
                            capture_output=True, text=True, timeout=10)
-        assert token not in p.stderr + p.stdout
-        if denied:
-            assert p.returncode and str(denied) in p.stderr
+        phase = f"{access} {' '.join(args)}"
+        require(all(secret not in p.stderr + p.stdout for secret in (token, recipient)),
+                f"{phase} exposed private input")
+        calls = requests[before:]
+        require(not local or not calls, f"{phase} must be offline")
+        require([call for call in calls if call[0] != "GET"] == list(writes),
+                f"{phase} expected {len(writes)} monitor creates and no other writes")
+        if denied is not None:
+            require(p.returncode > 0 and str(denied) in p.stderr, f"{phase} expected rejection {denied}")
             return
-        assert not p.returncode, p.stderr
+        require(p.returncode == 0, f"{phase} failed with exit {p.returncode}")
         return json.loads(p.stdout)
 
-    # Email recipients belong to the dashboard. An unsupported address in
-    # a plan must fail locally, even before applying its valid monitor.
     monitor_only = config.read_text()
-    recipient = "oncall@example.invalid"
     config.write_text(monitor_only + f"""alerts:
   - name: Test recipient
     event: infrastructure
     email: {recipient}
 """)
-    invalid = subprocess.run([binary, "apply", "--yes", "--json"], cwd=d, env=env,
-                             capture_output=True, text=True, timeout=10)
-    assert invalid.returncode and not requests
-    for private in (recipient, token):
-        assert private not in invalid.stdout + invalid.stderr
+    run("apply", "--yes", denied="known fields", local=True)
+    config.write_text(monitor_only)
+    run("validate", local=True)
+    plan = run("plan")
+    require(len(plan["changes"]) == 1, "Expected one new monitor")
+    require(plan["changes"][0]["settings"]["published"] is False, "Expected a private monitor")
+    run("apply", "--yes", denied=403, writes=create)
+    require(len(items) == 1, "Read-only apply changed the workspace")
+
+    access = "approved"
+    config.write_text(monitor_only.replace("name: API health", f"name: Homepage\n    id: {homepage}"))
+    replacement = run("plan")["changes"][0]["settings"]
+    require(replacement["confirmed"] is False and "checks" in replacement["impact"]
+            and "server links" in replacement["impact"], "Missing target replacement warning")
+    run("apply", "--yes", denied="replace_from")
 
     config.write_text(monitor_only)
-    run("validate")
-    plan = run("plan")
-    assert len(plan["changes"]) == 1 and len(items) == 1
-    assert plan["changes"][0]["settings"]["published"] is False
-    run("apply", "--yes", denied=403)
-    access = "approved"
-    assert plan == run("apply", "--dry-run")
+    require(plan == run("apply", "--dry-run"), "Dry run diverged from the approved plan")
     start = time.time_ns() // 1000000
-    run("apply", "--yes")
-    assert run("monitors", "list")["items"][-1]["checkedAt"] >= start
-    assert run("plan")["changes"] == run("apply", "--yes")["changes"] == []
+    run("apply", "--yes", writes=create)
+    require(run("monitors", "list")["items"][-1]["checkedAt"] >= start, "Missing fresh check")
+    require(run("plan")["changes"] == [], "Repeat plan proposed a change")
+    require(run("apply", "--yes")["changes"] == [], "Repeat apply proposed a change")
     access = "revoked"
     run("status", denied=401)
-    run("monitors", "create", "https://api.example.org/health", denied=401)
-    assert len(items) == 2
-    assert all(method == "GET" or (method, path) == ("POST", "/v1/monitors")
-               for method, path in requests)
+    run("monitors", "create", "https://api.example.org/health", denied=401, writes=create)
+    require(len(items) == 2, "Expected exactly one accepted create")
     server.shutdown()
-    print("Unsupported email rule rejected locally, one fresh check, no duplicate, revoked reads and writes denied")
+    print("Email rejected offline, replacement blocked, one private check, no repeat write, access revoked")

@@ -1,18 +1,30 @@
 """Validate the catalog and the actual skills CLI discovery output."""
 import re
 import sys
+from argparse import ArgumentParser
 from pathlib import Path
 
 import yaml
 
+parser = ArgumentParser(description=__doc__)
+source = parser.add_mutually_exclusive_group(required=True)
+source.add_argument("--local", action="store_true", help="check files only, without CLI discovery")
+source.add_argument("discovery", type=Path, nargs="?", help="output of skills add . --list")
+args = parser.parse_args()
+
 catalog = Path("README.md").read_text()
-output = re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]", "", Path(sys.argv[1]).read_text())
+transcripts = Path("tests/access.md").read_text()
 folders = sorted(p for p in Path("skills").iterdir() if p.is_dir())
 expected_ids = {"downbad-" + slug for slug in (
     "incident", "infrastructure", "investigate", "monitoring", "reliability", "setup", "status-page",
 )}
-if {p.name for p in folders} != expected_ids or not re.search(rf"Found {len(folders)} skills?\b", output):
-    sys.exit("Unexpected skills discovery count")
+if {p.name for p in folders} != expected_ids:
+    sys.exit("Unexpected skill directories")
+
+if not args.local:
+    output = re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]", "", args.discovery.read_text())
+    if not re.search(rf"Found {len(folders)} skills?\b", output):
+        sys.exit("Unexpected skills discovery count")
 
 for folder in folders:
     path = folder / "SKILL.md"
@@ -28,7 +40,7 @@ for folder in folders:
         sys.exit(f"Invalid description in {path}")
     if not body.strip().startswith("# ") or f"]({path})" not in catalog:
         sys.exit(f"Missing heading or README entry for {name}")
-    if not re.search(rf"(?m)^.*\s{re.escape(name)}\s*$", output):
+    if not args.local and not re.search(rf"(?m)^.*\s{re.escape(name)}\s*$", output):
         sys.exit(f"Missing from discovery: {name}")
     consent = next((line for line in body.splitlines() if line.startswith("- **Consent**")), "")
     for phrase in ("Approve and Decline", "Only if no interactive tool", "ask in chat", "explicit yes",
@@ -39,6 +51,17 @@ for folder in folders:
     if re.search(r"(?i)(?:overline-pilot|cockblock)(?:-api)?\.vercel\.app", body):
         sys.exit(f"Use the canonical guide for new instructions in {name}")
     if name == "downbad-setup":
+        general, _, pilot = body.partition("### Delhi checks and community probes")
+        order = ("### Find the target and goal", "### Remote server or cloud VM", "### Verify the outcome")
+        headings = tuple(line for line in general.splitlines() if line in order)
+        if headings != order:
+            sys.exit(f"{name} must cover target, remote server and verification before probes")
+        if "volunteer request" not in pilot or "24-hour" not in pilot:
+            sys.exit(f"Missing opt-in trial guidance in {name}")
+        for phrase in ("Pairing confirms identity", "timestamped reading", "pninefive Agent",
+                       "DownBadAgent", "existing records"):
+            if phrase not in general:
+                sys.exit(f"Missing host guidance before probes in {name} — {phrase}")
         for phrase in ("Review invite", "Never consume the link", "Confirm this PC",
                        "No code should be copied to chat", "Which target?", "What coverage?", "host metrics, endpoint uptime or both",
                        "Skip installation for an existing reporter", "Windows needs Administrator",
@@ -66,13 +89,12 @@ for folder in folders:
                 sys.exit(f"Missing dashboard action in {name} — {action}")
     if name in {"downbad-setup", "downbad-monitoring"}:
         # Both skills ship independently. Keep the user on the dashboard and
-        # offer a manual route when the pilot is disabled.
+        # offer a manual route when import is unavailable.
         controls = ("[Import from GitHub](https://pninefive.xyz/app#monitors?github)",
                     "Monitor a website", "Resume setup", "View monitor", "Disconnect GitHub")
         for control in controls:
             if control not in body:
                 sys.exit(f"Missing GitHub import control in {name} — {control}")
-    print(f"Validated {name}")
 
     # Check each independently installable skill, even when the rest are absent.
     checks = body.split("## Workflow", 1)[0]
@@ -86,5 +108,6 @@ for folder in folders:
         "Writes": "Require explicit user authorization",
     }.items():
         line = next((s for s in checks.splitlines() if s.startswith(f"- **{case}**")), "")
-        if instruction not in line or f"| {case} |" not in Path("tests/access.md").read_text():
+        if instruction not in line or f"| {case} |" not in transcripts:
             sys.exit(f"Missing access guidance or transcript for {case} in {name}")
+    print(f"Validated {name}")
