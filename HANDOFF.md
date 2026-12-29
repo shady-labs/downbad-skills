@@ -1,5 +1,9 @@
 # pninefive skills handoff
 
+## Setup clarity · 29 Dec 2026 UTC
+
+[Interface #150](https://github.com/shady-labs/downbad-interface/issues/150) · The setup skill now starts with target and coverage. Windows Services shows pninefive Agent. Local metadata checks, discovery and fresh plus upgraded installation passed for all seven skills. CI pending. After merge the release owner should confirm catalog discovery. No distribution listing or permission changes.
+
 ## GitHub import pilot · 29 Dec 2026 UTC
 
 [Interface #122](https://github.com/shady-labs/downbad-interface/issues/122) adds optional dashboard guidance to the existing catalog. Release owner checks the compatible API and web release before publishing, then verifies remote discovery of all seven IDs. The [rehearsal](tests/onboarding.md#github-import) covers repeat imports, approval boundaries and manual fallback. Catalog validation and CLI fixtures cannot prove a live GitHub installation or deployment.

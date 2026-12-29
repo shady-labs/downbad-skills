@@ -19,26 +19,9 @@ description: Set up pninefive for a local computer, remote server, cloud VM, web
 
 Choose the requested goal. If unclear, ask which outcome the user wants. Dashboard-only flows need the user's signed-in workspace and permission for that action. Do not add a CLI key, MCP grant or machine install implicitly.
 
-### Delhi checks and community probes
-
-If the request is ambiguous, ask once, “Which computer and connection can you authorize, and do you want one timing test, to volunteer that PC, or to monitor its health?” Resolve only missing details. Never use the assistant’s own network as the volunteer’s location.
-
-- **“Check from Delhi once.”** Use [Quick test](https://pninefive.xyz/delhi) on the permitted PC. One matching command makes three HTTPS GET requests to `https://pninefive.xyz/health` and exits. The service sees the public IP. Paste the three result lines locally. Share a redacted summary privately only with permission. No installation or enrollment.
-- **“Monitor CPU on my Delhi PC.”** Continue with ordinary host setup below. Never volunteer a reporting host automatically.
-- **“Volunteer my connection.”** The quick test is optional. The coordinator creates one private invitation from God Mode → Community probes. A signed release alone never opens the pilot. No MCP, workspace account, inbound port or exchange of device IDs. The 24-hour trial runs without elevation. Keep links, codes, keys, IPs and logs out of chat.
-
-For invited volunteers, stop after this workflow.
-
-1. Confirm permission for this Windows x64 PC and connection, hours, budget, retention and the displayed hosting terms. Check whether the coordinator offered a 24-hour trial or chose **Skip trial** for ongoing hosting. The host opens the private invitation in their default browser profile and selects **Review invite** on [the pilot page](https://pninefive.xyz/delhi/pilot). The host alone accepts or declines. Never consume the link for them. Finish pairing within 15 minutes of issue.
-2. Explain that the PC checks only pninefive health at most once every five minutes, up to 288 times per day. Pairing polls every five seconds for up to five minutes. Normal work requests are paced separately. Providers see the source IP. Readings include device and job identifiers, time, outcome, timing, reserved budget and data limit. The coordinator records consent. No public credit by default.
-3. Apply **Consent** above before downloads or launch. Verify the signed Windows x64 `probe-v0.3.0` [official release](https://github.com/shady-labs/downbad-agent/releases/tag/probe-v0.3.0). The host can compare the executable locally with the verified release in the guide, or independently check the publisher and checksum via Cosign. If unavailable or inconsistent, stop and offer Quick test. Preserve Windows protections.
-4. Double-click the verified program. It opens the pairing page in the default browser. Only the host compares all eight characters and chooses **Confirm this PC**. Stop on mismatch or an unsolicited tab. No code should be copied to chat. If the wrong profile opens, stop the probe and return to the original profile. Never replay a used link. Ask the coordinator privately for replacement if necessary.
-5. For a trial, keep the program open. Verify a fresh accepted result in activity before claiming success. Distinguish a failed HTTP check from missing data. Pairing alone proves no reading arrived. Respect operator holds and host pauses. For a trial, stop with Ctrl+C by the cutoff. Revoke access, delete observations and remove local state separately as requested. Preserve ordinary monitoring.
-6. During a trial the admin may choose **Offer ongoing hosting**. Only the host may choose **Accept ongoing hosting** or **Keep my trial**. No response preserves the cutoff. An offer or an admin choosing **Skip trial** never authorizes installation on its own.
-7. For ongoing hosting, explain that a separate Windows service starts at boot, including while signed out. The host accepts in the browser, opens the verified program as a normal user, then approves installation and Windows elevation with the same account. An active trial can take about five minutes to show the offer locally. Keep the download for controls. Confirm both service status and a new accepted reading. Never infer installation from pairing.
-8. Signed worker updates check GitHub at most once per day. Explain IP visibility and up to 1 MiB of metadata plus 12 MiB for a new worker separately from the daily measurement allowance. The host can use `updates-off` or `updates-on` and reopen the verified program to pause, resume or uninstall. Local uninstall and deletion of server records are separate. If browser access expired, ask the coordinator privately to revoke and delete.
-
 ### Find the target and goal
+
+For an explicit offer to run a community probe, use [Delhi checks and community probes](#delhi-checks-and-community-probes). Skip that workflow for ordinary monitoring.
 
 Start with the user's words. Resolve unknowns before inspecting a computer or preparing software. If the goal is clear, go directly to that workflow. Use native choices when available.
 
@@ -92,6 +75,8 @@ For “Monitor this PC” on Windows, explain the handoff **before** any browser
 
 ### Verify the outcome
 
+Pairing confirms identity. Wait for a timestamped reading. On Windows, look for **pninefive Agent** in Services. PowerShell uses the service ID `DownBadAgent`.
+
 Confirm a running service and first accepted report in [Infrastructure](https://pninefive.xyz/app#infrastructure). After interruption, check existing records before any retry. Monitoring continues after closing the assistant.
 
 For combined monitoring, wait for the first accepted host report. pninefive creates a private monitor or reuses a compatible active private check in that workspace without changing its settings. New checks run every 120 seconds in pilot workspaces and 60 seconds elsewhere. Paused, public or ambiguous matches need separate review. Never edit or publish an existing check to force a match. Verify the link to the exact server and check the latest timestamped result. Report a failing check as an observed failure. A pending check gives no availability verdict. If the host reports but the check or link failed, keep the host and inspect the coverage status in Infrastructure before any retry. Never enroll again or create a second check to work around a limit, conflict or delay. Neither CLI nor MCP access grants permission to manage dashboard links.
@@ -140,3 +125,24 @@ The monitoring agent sends measurements. It grants no assistant access. Check fo
 5. **Apply only after review.** Get explicit approval for the exact change list. For monitor creation the user can run `downbad login --write` privately. Recheck the workspace and plan. Stop on any drift, unexpected operations or changed visibility. Only then run `downbad apply --yes`. For partial errors inspect current state before retrying. No CLI write grant is required for a read-only plan.
 6. **Verify and repeat.** Check `downbad monitors list --json` and `downbad monitors history ID --range 1h` for a sample newer than setup. Distinguish pending from healthy or failing. Repeat discovery and the plan, expecting zero new operations. Report unresolved coverage without raw responses.
 7. **End the rehearsal.** With the user's agreement revoke each test connection in Integrations → Connections. Expect a fresh status read and dry run to fail. Stop on the first denial, never attempt a live write as a test. Use a disposable fixture for negative write checks. Local logout alone does not revoke server access.
+
+### Delhi checks and community probes
+
+Use only for an explicit Delhi test or volunteer request.
+
+If the request is ambiguous, ask once, “Which computer and connection can you authorize, and do you want one timing test, to volunteer that PC, or to monitor its health?” Resolve only missing details. Never use the assistant’s own network as the volunteer’s location.
+
+- **“Check from Delhi once.”** Use [Quick test](https://pninefive.xyz/delhi) on the permitted PC. One matching command makes three HTTPS GET requests to `https://pninefive.xyz/health` and exits. The service sees the public IP. Paste the three result lines locally. Share a redacted summary privately only with permission. No installation or enrollment.
+- **“Monitor CPU on my Delhi PC.”** Continue with ordinary host setup below. Never volunteer a reporting host automatically.
+- **“Volunteer my connection.”** The quick test is optional. The coordinator creates one private invitation from God Mode → Community probes. A signed release alone never opens the pilot. No MCP, workspace account, inbound port or exchange of device IDs. The 24-hour trial runs without elevation. Keep links, codes, keys, IPs and logs out of chat.
+
+For invited volunteers, stop after this workflow.
+
+1. Confirm permission for this Windows x64 PC and connection, hours, budget, retention and the displayed hosting terms. Check whether the coordinator offered a 24-hour trial or chose **Skip trial** for ongoing hosting. The host opens the private invitation in their default browser profile and selects **Review invite** on [the pilot page](https://pninefive.xyz/delhi/pilot). The host alone accepts or declines. Never consume the link for them. Finish pairing within 15 minutes of issue.
+2. Explain that the PC checks only pninefive health at most once every five minutes, up to 288 times per day. Pairing polls every five seconds for up to five minutes. Normal work requests are paced separately. Providers see the source IP. Readings include device and job identifiers, time, outcome, timing, reserved budget and data limit. The coordinator records consent. No public credit by default.
+3. Apply **Consent** above before downloads or launch. Verify the signed Windows x64 `probe-v0.3.0` [official release](https://github.com/shady-labs/downbad-agent/releases/tag/probe-v0.3.0). The host can compare the executable locally with the verified release in the guide, or independently check the publisher and checksum via Cosign. If unavailable or inconsistent, stop and offer Quick test. Preserve Windows protections.
+4. Double-click the verified program. It opens the pairing page in the default browser. Only the host compares all eight characters and chooses **Confirm this PC**. Stop on mismatch or an unsolicited tab. No code should be copied to chat. If the wrong profile opens, stop the probe and return to the original profile. Never replay a used link. Ask the coordinator privately for replacement if necessary.
+5. For a trial, keep the program open. Verify a fresh accepted result in activity before claiming success. Distinguish a failed HTTP check from missing data. Pairing alone proves no reading arrived. Respect operator holds and host pauses. For a trial, stop with Ctrl+C by the cutoff. Revoke access, delete observations and remove local state separately as requested. Preserve ordinary monitoring.
+6. During a trial the admin may choose **Offer ongoing hosting**. Only the host may choose **Accept ongoing hosting** or **Keep my trial**. No response preserves the cutoff. An offer or an admin choosing **Skip trial** never authorizes installation on its own.
+7. For ongoing hosting, explain that a separate Windows service starts at boot, including while signed out. The host accepts in the browser, opens the verified program as a normal user, then approves installation and Windows elevation with the same account. An active trial can take about five minutes to show the offer locally. Keep the download for controls. Confirm both service status and a new accepted reading. Never infer installation from pairing.
+8. Signed worker updates check GitHub at most once per day. Explain IP visibility and up to 1 MiB of metadata plus 12 MiB for a new worker separately from the daily measurement allowance. The host can use `updates-off` or `updates-on` and reopen the verified program to pause, resume or uninstall. Local uninstall and deletion of server records are separate. If browser access expired, ask the coordinator privately to revoke and delete.

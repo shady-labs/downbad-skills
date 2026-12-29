@@ -1,5 +1,7 @@
 # pninefive skills
 
+[Start with the target](skills/downbad-setup/SKILL.md#find-the-target-and-goal). Choose a website, project or machine. For servers, identify the local, remote or cloud host before installation. Verify the latest host report separately from the public check. Volunteer instructions apply only to explicit probe requests.
+
 **Monitoring a Windows PC?** [Choose the host](skills/downbad-setup/SKILL.md#enroll-a-new-host) and keep the browser handoff with its owner. For a delayed report or high traffic, [check the last reading](skills/downbad-infrastructure/SKILL.md#network-readings) before proposing any change.
 
 **Windows volunteers** · A 24-hour trial runs in the foreground. **Skip trial** offers ongoing hosting immediately. An existing volunteer can also accept or decline a later offer. The browser and Windows approvals belong to the volunteer.
