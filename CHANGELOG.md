@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explain security reports in downbad-investigate. Distinguish certificate risk and missing evidence from uptime without requesting write access.
+
 - Build the OpenAI 1.1.0 ZIP with all seven skills, a read-only OAuth MCP connection and eight review cases. Keep existing 1.0.0 Git catalogs compatible.
 
 - Package all seven skills as the pninefive 1.0.0 plugin. Improve descriptions and examples, preserve existing IDs and document separate workspace access. Test manifest consistency and distinguish missing directory pages from verified listings.

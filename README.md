@@ -33,6 +33,10 @@ Run `npx --yes skills@1.12.2 add shady-labs/downbad-skills` to choose skills and
 | [downbad-status-page](skills/downbad-status-page/SKILL.md) | Which components will be visible if I publish this page? |
 | [downbad-reliability](skills/downbad-reliability/SKILL.md) | Report seven-day uptime and gaps for each monitor. |
 
+## First security report
+
+Ask [downbad-investigate](skills/downbad-investigate/SKILL.md#first-security-report) “Why is my site up with a certificate warning?” Use a visible report or a redacted excerpt. The skill explains the latest check, finding severity, source and gaps in coverage. MCP alone cannot read findings. [Try the synthetic example](tests/quality.md#first-security-report).
+
 ## Access
 
 Installation provides instructions only. Connect the [read-only MCP service](https://pninefive.xyz/docs#mcp) for investigations or use the [Go CLI](https://github.com/shady-labs/downbad-infra/blob/master/docs/cli.md) for scoped operations. Use one short-lived developer credential for the intended workspace. Keep keys outside chats and project files. Review proposed changes before granting write access. Revoke credentials in [Integrations → Connections](https://pninefive.xyz/app#developers?connections).

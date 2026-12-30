@@ -2,6 +2,10 @@
 
 ## Current priorities and pending decisions
 
+**30 Dec 2026 UTC** · [First security report #5](https://github.com/shady-labs/downbad-skills/issues/5) extends the existing investigation skill for [automatic website checks](https://github.com/shady-labs/downbad-infra/issues/184). Use a visible report, a redacted excerpt or existing scoped reads. No new tool, permission, package publication or eighth skill.
+
+- Local metadata, plugin tests, discovery, isolated installs and upgrades, and loopback CLI onboarding passed. [Synthetic review](tests/quality.md#first-security-report) covers a healthy site with certificate risk and missing DNS coverage. No live account test. The release owner verifies all seven remote IDs after merge and records results on the PR. Revert the skills PR if discovery or reporting regresses.
+
 **30 Dec 2026 UTC** · [Discovery #14](https://github.com/shady-labs/downbad-skills/issues/14) now has a separate [OpenAI 1.1.0 build](docs/plugins.md#openai-package). Deploy the [OAuth API](https://github.com/shady-labs/downbad-infra/blob/master/docs/openai-oauth.md) first. The Git catalogs stay at 1.0.0. No agent, CLI or web release is needed.
 
 - A clean Codex 0.180 profile detected seven skills and one MCP server from the standalone ZIP. The portable format dropped the server. Keep the archive test and repeat installation after packaging changes.
