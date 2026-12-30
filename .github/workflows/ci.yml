@@ -27,3 +27,7 @@ jobs:
           "$RUNNER_TEMP/skills/bin/pip" install --disable-pip-version-check PyYAML==6.0.5
           npx --yes skills@1.12.2 add . --list > "$RUNNER_TEMP/discovery"
           "$RUNNER_TEMP/skills/bin/python" .github/validate.py "$RUNNER_TEMP/discovery"
+      - name: Check plugin manifests and directory detection offline
+        run: |
+          python3 tests/plugins.py
+          python3 tests/discovery.py

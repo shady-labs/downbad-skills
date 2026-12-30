@@ -1,9 +1,11 @@
 ---
 name: downbad-incident
-description: Draft an incident update, open a private pninefive investigation or check incident communication and recovery against monitoring evidence.
+description: Draft a pninefive incident update, open a private investigation or verify recovery. Use when deciding what to tell customers about a service disruption.
 ---
 
 # Communicate incidents
+
+“Draft a customer update for the checkout incident.” Use confirmed impact and a next update time if known. Leave the draft unpublished.
 
 ## Access checks
 

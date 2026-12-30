@@ -2,6 +2,18 @@
 
 Seven small workflows for coding assistants using [pninefive](https://pninefive.xyz). Each skill works independently. Inspect the files before installing them.
 
+## Setup
+
+Start with the [official integration guide](docs/integrations.md) for Claude Code, Codex and Cursor. Install one skill below or the full plugin from shady-labs. Installation grants no access. To answer “Which monitors are down, and when were they last checked?”, connect one workspace separately and verify its name before reading data.
+
+In Claude Code 2.1.275 or later, install all seven in chat.
+
+```text
+/plugin install pninefive --marketplace shady-labs/downbad-skills
+```
+
+For an individual skill, run these commands in your project.
+
 ```sh
 npx --yes skills@1.12.2 add shady-labs/downbad-skills --list
 npx --yes skills@1.12.2 add shady-labs/downbad-skills --skill downbad-investigate
@@ -104,6 +116,8 @@ Each installed skill carries its own access and consent rules. Review a changed 
 
 ```sh
 "$py" .github/validate.py --local
+"$py" tests/plugins.py
+"$py" tests/discovery.py
 ```
 
 Checks the seven IDs, metadata, README links, access and approval rules, dashboard controls and setup order. To try a failure in a disposable copy, move **Find the target and goal** below **Remote server or cloud VM** and expect a setup-order error. Discard that copy.
@@ -120,6 +134,8 @@ node "$cli" add . --list > "$tools/discovery" &&
 "$py" tests/compatibility.py "$cli"
 "$py" tests/onboarding.py /absolute/path/to/downbad
 ```
+
+Check [distribution status](docs/distribution.md) for public indexing and [plugin releases](docs/plugins.md) for package checks.
 
 CI runs discovery and validation on every PR to master, master push and manual run. Run [fresh and upgrade installs](tests/continuity.md) in disposable projects for catalog changes and [CLI onboarding](tests/onboarding.md) for workflow changes. These rehearsals are local. Review [access](tests/access.md) and [sample conversations](tests/quality.md) manually for changed skills. Report untested browser, native or live flows separately.
 

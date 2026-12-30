@@ -1,9 +1,11 @@
 ---
 name: downbad-reliability
-description: Report pninefive uptime, check coverage and latency percentiles over a requested period or compare a service against a reliability target.
+description: Summarize pninefive reliability over a time window. Use for uptime reports, missing check coverage, p95 and p99 latency or comparisons with a service target.
 ---
 
 # Summarize reliability
+
+“Did checkout meet 99.9% uptime last week?” Establish the dates, timezone and target definition. If only a rolling seven-day window is available, name the mismatch before comparing.
 
 ## Access checks
 

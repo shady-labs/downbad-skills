@@ -1,9 +1,11 @@
 ---
 name: downbad-status-page
-description: Configure or review a standalone or monitor-linked pninefive status page, including publication, component visibility and Light or Graphite theme.
+description: Create, review or publish a pninefive status page. Use for manual services, linked monitors, component visibility and Light or Graphite themes.
 ---
 
 # Manage a public status page
+
+“Can customers see the API outage?” Check the published page and component visibility. Distinguish the public view from a private draft without changing either.
 
 ## Access checks
 

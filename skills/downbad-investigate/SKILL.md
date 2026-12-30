@@ -1,9 +1,11 @@
 ---
 name: downbad-investigate
-description: Investigate a pninefive outage or latency regression and compare failures with incidents, infrastructure signals and recorded deployments.
+description: Check which pninefive monitors are down and when they last ran. Investigate an outage, HTTP 200 with degraded latency or a possible deployment regression using read-only evidence.
 ---
 
 # Investigate a failure
+
+“Which monitors are down, and when were they last checked?” Verify the workspace and `monitors:read` access. Call `list_monitors` without arguments. For fresh `down` results, give the monitor name and convert `checkedAt` from Unix milliseconds to UTC. Separate degraded checks and gaps in coverage. If results are stale, paused, pending or missing, say what is unknown. Stop here for a status request.
 
 ## Access checks
 

@@ -1,0 +1,12 @@
+{
+  "name": "pninefive",
+  "logo": "./assets/icon.png",
+  "displayName": "pninefive",
+  "version": "1.0.0",
+  "description": "Set up pninefive monitoring, investigate downtime, and draft status updates from evidence you choose to share.",
+  "author": { "name": "shady-labs", "url": "https://github.com/shady-labs" },
+  "homepage": "https://pninefive.xyz",
+  "repository": "https://github.com/shady-labs/downbad-skills",
+  "license": "MIT",
+  "keywords": ["pninefive", "uptime", "monitoring", "infrastructure", "incidents"]
+}
