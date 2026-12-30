@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "pninefive": {
+      "url": "https://api.pninefive.xyz/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationServerBase": "https://api.pninefive.xyz",
+            "authorizationUrl": "https://pninefive.xyz/app/auth/oauth/authorize",
+            "tokenUrl": "https://api.pninefive.xyz/oauth/token",
+            "resource": "https://api.pninefive.xyz/mcp",
+            "client": {
+              "mode": "provided",
+              "clientId": "pninefive-openai",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "baseScopes": [
+              "monitors:read",
+              "incidents:read",
+              "servers:read",
+              "status:read",
+              "alerts:read",
+              "deployments:read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

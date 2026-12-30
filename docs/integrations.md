@@ -2,6 +2,12 @@
 
 Verify [shady-labs](https://github.com/shady-labs/downbad-skills) and [pninefive.xyz](https://pninefive.xyz) before installing. A skill guides the conversation. A connection lets your assistant read private monitoring data. You can use either separately. No host monitoring agent is needed to ask about existing monitors.
 
+## OpenAI plugin
+
+The [OpenAI package](plugins.md#openai-package) includes the skills and MCP. Select **Connect**, sign in at pninefive.xyz and approve read access for the displayed project. To change projects, switch in the dashboard and reload the consent screen before approving. No manual API key is needed.
+
+Ask “Which monitors are down, and when were they last checked?” Verify the project name before using results. Access ends within seven days. Revoke **pninefive OpenAI** in Connections to disconnect sooner. No monitor changes, alerts or proposals can be sent through this connection.
+
 ## Install the skills
 
 Pick one client. These commands use our GitHub catalog directly. The [directory tracker](https://github.com/shady-labs/downbad-skills/issues/14) records independent reviews and search results.

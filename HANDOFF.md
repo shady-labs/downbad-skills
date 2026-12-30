@@ -2,6 +2,11 @@
 
 ## Current priorities and pending decisions
 
+**30 Dec 2026 UTC** · [Discovery #14](https://github.com/shady-labs/downbad-skills/issues/14) now has a separate [OpenAI 1.1.0 build](docs/plugins.md#openai-package). Deploy the [OAuth API](https://github.com/shady-labs/downbad-infra/blob/master/docs/openai-oauth.md) first. The Git catalogs stay at 1.0.0. No agent, CLI or web release is needed.
+
+- A clean Codex 0.180 profile detected seven skills and one MCP server from the standalone ZIP. The portable format dropped the server. Keep the archive test and repeat installation after packaging changes.
+- Release owner to obtain approved policy URLs, confirm the callback, complete domain verification, test real connection and revocation on a disposable project and supply reviewer access and a walkthrough in the dashboard. No OpenAI submission yet. Keep the epic open for independent marketplace results.
+
 **30 Dec 2026 UTC** · [AI discovery #14](https://github.com/shady-labs/downbad-skills/issues/14) covers the [integration guide](docs/integrations.md), [channel status](docs/distribution.md) and [MCP Registry work](https://github.com/shady-labs/downbad-infra/pull/189). Muktanshu owns the frontend. No host or CLI update required.
 
 - Claude Code and Codex installed, upgraded and removed the 1.0.0 plugin in isolated profiles. Cursor passed template validation only. Direct discovery found seven skills. The initial skills.sh check found none indexed.

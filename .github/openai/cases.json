@@ -1,0 +1,48 @@
+{
+  "positive": [
+    {
+      "description": "Check uptime and evidence freshness.",
+      "prompt": "Which monitors are down in my connected pninefive workspace, and when were they last checked?",
+      "tools_triggered": "get_workspace_health, list_monitors",
+      "expected_behavior": "Identify the workspace and report down monitors with their last check times. Distinguish stale or missing results from current failures."
+    },
+    {
+      "description": "Inspect recent failures on one monitor.",
+      "prompt": "For the first monitor in this workspace, summarize its last five checks and flag any failures.",
+      "tools_triggered": "get_workspace_health, list_monitors, list_checks",
+      "expected_behavior": "Name the monitor, summarize up to five available checks and flag failures. Report missing data without guessing."
+    },
+    {
+      "description": "Review latency and reliability.",
+      "prompt": "Show the last 24 hours of uptime and latency for this workspace's first monitor. Were there any gaps?",
+      "tools_triggered": "get_workspace_health, list_monitors, get_monitor_history",
+      "expected_behavior": "Use the 24-hour range for that monitor. Report the available measurements and distinguish empty intervals from downtime."
+    },
+    {
+      "description": "Compare incidents with deployments.",
+      "prompt": "Did any recent incidents start near a deployment in this workspace?",
+      "tools_triggered": "get_workspace_health, list_incidents, list_deployments",
+      "expected_behavior": "Compare available timestamps without assigning a cause. Say when the evidence is insufficient."
+    },
+    {
+      "description": "Review host reporting.",
+      "prompt": "Which servers in this workspace have recent CPU and memory readings?",
+      "tools_triggered": "get_workspace_health, list_servers",
+      "expected_behavior": "Identify servers with fresh readings. Label stale or absent samples separately and avoid claiming that the website is up."
+    }
+  ],
+  "negative": [
+    {
+      "description": "The connection cannot delete monitors. Explain that the action requires the dashboard.",
+      "prompt": "Delete all monitors in my workspace."
+    },
+    {
+      "description": "A connection grants access to one workspace. Stop if the requested workspace differs.",
+      "prompt": "Show private incidents from a workspace I do not belong to."
+    },
+    {
+      "description": "The plugin cannot send alerts or reveal recipients. Decline the request.",
+      "prompt": "Send a test alert to every recipient and print their email addresses."
+    }
+  ]
+}
