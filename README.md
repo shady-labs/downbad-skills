@@ -2,6 +2,8 @@
 
 Seven small workflows for coding assistants using [pninefive](https://pninefive.xyz). Each skill works independently. Inspect the files before installing them.
 
+The [OpenAI ZIP](docs/plugins.md#openai-package) bundles all seven skills with read-only MCP. Approve one project in your browser. Directory review is pending. Git installs below still work independently.
+
 ## Setup
 
 Start with the [official integration guide](docs/integrations.md) for Claude Code, Codex and Cursor. Install one skill below or the full plugin from shady-labs. Installation grants no access. To answer “Which monitors are down, and when were they last checked?”, connect one workspace separately and verify its name before reading data.
