@@ -6,6 +6,8 @@
 
 - Build the OpenAI 1.1.0 ZIP with all seven skills, a read-only OAuth MCP connection and eight review cases. Keep existing 1.0.0 Git catalogs compatible.
 
+- Document [planned private investigation guidance](https://github.com/shady-labs/downbad-skills/issues/51) for Sprint 5.5. All seven skill IDs and existing permissions stay unchanged.
+
 - Package all seven skills as the pninefive 1.0.0 plugin. Improve descriptions and examples, preserve existing IDs and document separate workspace access. Test manifest consistency and distinguish missing directory pages from verified listings.
 
 - Shorten all seven installed workflows. Keep consent and access checks in each skill. Separate linking a reporting host, importing a service, setting up email and volunteering a Delhi probe.

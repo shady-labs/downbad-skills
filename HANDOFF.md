@@ -11,6 +11,11 @@
 - A clean Codex 0.180 profile detected seven skills and one MCP server from the standalone ZIP. The portable format dropped the server. Keep the archive test and repeat installation after packaging changes.
 - Release owner to obtain approved policy URLs, confirm the callback, complete domain verification, test real connection and revocation on a disposable project and supply reviewer access and a walkthrough in the dashboard. No OpenAI submission yet. Keep the epic open for independent marketplace results.
 
+**30 Dec 2026 UTC** · Planned Sprint 5.5 [Linux and Docker detection](https://github.com/shady-labs/downbad-agent/issues/17) in the [shared roadmap](https://github.com/shady-labs/downbad-interface/blob/master/IDEAS.md). [Skills #51](https://github.com/shady-labs/downbad-skills/issues/51) belongs to [private dashboard #54](https://github.com/shady-labs/downbad-interface/issues/54) and waits for [the review screen contract](https://github.com/shady-labs/downbad-interface/issues/26). [Website checks](https://github.com/shady-labs/downbad-infra/issues/184) and [skills #5](https://github.com/shady-labs/downbad-skills/issues/5) proceed separately.
+
+- Skills maintainers should extend the existing investigation workflow using only authorized visible evidence. Explain source, age, gaps and the next verification step. Keep private details out of public drafts and preserve all seven IDs and MCP scopes.
+- Planning only. Synthetic walkthroughs, refusal checks and the [pilot review](https://github.com/shady-labs/downbad-infra/issues/201) remain pending. No collector or new assistant access is approved.
+
 **30 Dec 2026 UTC** · [AI discovery #14](https://github.com/shady-labs/downbad-skills/issues/14) covers the [integration guide](docs/integrations.md), [channel status](docs/distribution.md) and [MCP Registry work](https://github.com/shady-labs/downbad-infra/pull/189). Muktanshu owns the frontend. No host or CLI update required.
 
 - Claude Code and Codex installed, upgraded and removed the 1.0.0 plugin in isolated profiles. Cursor passed template validation only. Direct discovery found seven skills. The initial skills.sh check found none indexed.

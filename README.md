@@ -45,6 +45,8 @@ Installation provides instructions only. Connect the [read-only MCP service](htt
 
 Each skill works on its own. Approve changes in the assistant’s interactive prompt or, if unavailable, in chat. A decline ends the action. Signing in, connecting a machine and authorizing an assistant are independent choices.
 
+**Planned for Sprint 5.5** · The [investigation skill](https://github.com/shady-labs/downbad-skills/issues/51) will help an owner interpret a private Linux or Docker alert and explain gaps in collection. The [roadmap](https://github.com/shady-labs/downbad-interface/blob/master/IDEAS.md) adds no MCP permissions. The assistant cannot directly read private security cases.
+
 ## Start with a goal
 
 | Goal | What to use |
