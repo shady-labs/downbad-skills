@@ -1,9 +1,11 @@
 ---
 name: downbad-setup
-description: Set up pninefive for a local computer, remote server, cloud VM, website or deployed GitHub service. Combine host metrics with a linked uptime check in one browser approval. Also covers a New Delhi timing test, the invite-only community probe, dashboard email alerts, agent updates, assistant access and standalone status pages.
+description: Start monitoring a website, GitHub project, computer or cloud server with pninefive. Choose uptime checks, agent metrics or both. Also covers assistant connections and the Delhi probe pilot.
 ---
 
 # Set up pninefive
+
+“Monitor my AWS server.” Confirm the intended instance and ask which coverage is wanted. Keep the installation on that instance even when the user approves in a local browser.
 
 ## Access checks
 

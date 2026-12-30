@@ -1,9 +1,11 @@
 ---
 name: downbad-monitoring
-description: Create or reconcile pninefive HTTP and TCP monitors, guide dashboard imports from GitHub, change intervals or visibility, set up uptime email alerts in the dashboard, and review downbad.yaml plans for an existing workspace.
+description: Manage pninefive website, API and TCP uptime checks. Use for GitHub imports, monitor settings, dashboard email alerts and reviewing downbad.yaml plans in an existing workspace.
 ---
 
 # Manage pninefive monitors
+
+“Monitor the shop in this GitHub monorepo.” Match its folder and production URL. If that service already has a setup PR, resume it instead of opening another.
 
 ## Access checks
 

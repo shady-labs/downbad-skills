@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pninefive",
+  "version": "1.0.0",
+  "description": "Set up pninefive monitoring, investigate downtime, and draft status updates from evidence you choose to share.",
+  "author": { "name": "shady-labs", "url": "https://github.com/shady-labs" },
+  "homepage": "https://pninefive.xyz",
+  "repository": "https://github.com/shady-labs/downbad-skills",
+  "license": "MIT",
+  "keywords": ["pninefive", "uptime", "monitoring", "infrastructure", "incidents"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "pninefive",
+        "shortDescription": "Uptime and incident guidance",
+        "longDescription": "Plan uptime checks for websites and servers, investigate failures, and draft incident updates. These seven skills help developers work from evidence they share. Live workspace data requires a separate connection.",
+        "developerName": "shady-labs",
+        "category": "Developer Tools",
+        "capabilities": ["Plan monitoring", "Investigate downtime", "Draft status updates"],
+        "websiteURL": "https://pninefive.xyz",
+        "supportURL": "https://github.com/shady-labs/downbad-skills/issues",
+        "defaultPrompt": [
+          "Suggest a public health endpoint for this repo without changing anything.",
+          "Help me investigate an outage using checks I provide.",
+          "Draft a private status update for an incident with an unknown cause."
+        ],
+        "brandColor": "#583A91",
+        "brandColorDark": "#FFD737",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,9 +1,11 @@
 ---
 name: downbad-infrastructure
-description: Diagnose pninefive agent reporting, update failures, CPU, memory, disk, network, Docker visibility or private check failures on a registered host. Guide the user through server email alerts.
+description: Troubleshoot a pninefive server or monitoring agent. Check delayed reports, updates, CPU, memory, disk, network, Docker and private checks, or guide server email alerts.
 ---
 
 # Inspect infrastructure
+
+“My server is online. Why did my containers disappear?” Compare the latest host report with Docker collection time and completeness before inferring an outage.
 
 ## Access checks
 

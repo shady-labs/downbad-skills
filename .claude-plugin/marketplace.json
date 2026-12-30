@@ -1,0 +1,12 @@
+{
+  "name": "shady-labs",
+  "owner": { "name": "shady-labs" },
+  "metadata": { "description": "Monitoring and incident response skills for pninefive." },
+  "plugins": [
+    {
+      "name": "pninefive",
+      "source": "./",
+      "description": "Monitor websites and servers, investigate incidents and report reliability with pninefive."
+    }
+  ]
+}
